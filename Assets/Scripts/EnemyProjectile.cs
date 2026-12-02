@@ -6,13 +6,14 @@ public class EnemyProjectile : MonoBehaviour
     private float speed;
     private int damage;
     private bool spent;
-    private const float Radius = 0.14f;
+    private const float Radius = 0.07f;
 
     public void Initialize(Vector2 travelDirection, float travelSpeed, int hitDamage, float lifetime)
     {
         direction = travelDirection.normalized;
         speed = Mathf.Max(0f, travelSpeed);
         damage = Mathf.Max(0, hitDamage);
+        BulletImpact.ApplyBullet(gameObject, direction, true);
         Destroy(gameObject, Mathf.Max(0.1f, lifetime));
     }
 
@@ -33,6 +34,7 @@ public class EnemyProjectile : MonoBehaviour
             if (player != null)
             {
                 spent = true;
+                BulletImpact.Spawn(hit.point, true);
                 player.TakeDamage(damage);
                 Destroy(gameObject);
                 return;
@@ -42,6 +44,7 @@ public class EnemyProjectile : MonoBehaviour
             if (!target.isTrigger)
             {
                 spent = true;
+                BulletImpact.Spawn(hit.point, true);
                 Destroy(gameObject);
                 return;
             }

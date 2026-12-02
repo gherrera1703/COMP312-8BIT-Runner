@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1564f7ac4a3a15e439cbfc8c1904e84c, type: 3}
+  m_Name: SwordsmanAnimationSet
+  m_EditorClassIdentifier: Assembly-CSharp::SwordsmanAnimationSet
+  idle:
+  - {fileID: -261992376, guid: 08abe3b46f57db348bb6f8f6856dcbcd, type: 3}
+  - {fileID: 495280113, guid: 08abe3b46f57db348bb6f8f6856dcbcd, type: 3}
+  - {fileID: 745728810, guid: 08abe3b46f57db348bb6f8f6856dcbcd, type: 3}
+  run:
+  - {fileID: -1807478912, guid: 08abe3b46f57db348bb6f8f6856dcbcd, type: 3}
+  - {fileID: 1421828174, guid: 08abe3b46f57db348bb6f8f6856dcbcd, type: 3}
+  - {fileID: -1544377899, guid: 08abe3b46f57db348bb6f8f6856dcbcd, type: 3}
+  - {fileID: -1952524369, guid: 08abe3b46f57db348bb6f8f6856dcbcd, type: 3}
+  slash:
+  - {fileID: -1003398288, guid: 08abe3b46f57db348bb6f8f6856dcbcd, type: 3}
+  - {fileID: -1379678239, guid: 08abe3b46f57db348bb6f8f6856dcbcd, type: 3}
+  - {fileID: 464915585, guid: 08abe3b46f57db348bb6f8f6856dcbcd, type: 3}
+  - {fileID: -1123605075, guid: 08abe3b46f57db348bb6f8f6856dcbcd, type: 3}
+  - {fileID: -1480445602, guid: 08abe3b46f57db348bb6f8f6856dcbcd, type: 3}
+  - {fileID: -1777512708, guid: 08abe3b46f57db348bb6f8f6856dcbcd, type: 3}
+  - {fileID: -217858056, guid: 08abe3b46f57db348bb6f8f6856dcbcd, type: 3}
+  - {fileID: 50971999, guid: 08abe3b46f57db348bb6f8f6856dcbcd, type: 3}
+  jump: {fileID: 1421828174, guid: 08abe3b46f57db348bb6f8f6856dcbcd, type: 3}
+  fall: {fileID: -1952524369, guid: 08abe3b46f57db348bb6f8f6856dcbcd, type: 3}

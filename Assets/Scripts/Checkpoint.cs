@@ -6,6 +6,7 @@ public class Checkpoint : MonoBehaviour
     public Vector2 respawnPosition;
     public SpriteRenderer flag;
     private bool activated;
+    public bool IsActivated => activated;
 
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -14,6 +15,7 @@ public class Checkpoint : MonoBehaviour
         if (health.SetCheckpoint(checkpointIndex, respawnPosition))
         {
             activated = true;
+            GameAudio.Play(GameSound.Checkpoint);
             if (flag != null) flag.color = Color.green;
         }
     }

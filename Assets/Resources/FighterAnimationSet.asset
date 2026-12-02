@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5db3a52c7b461b44bbd2599e917d7d88, type: 3}
+  m_Name: FighterAnimationSet
+  m_EditorClassIdentifier: Assembly-CSharp::FighterAnimationSet
+  idle:
+  - {fileID: 2024355229, guid: 232c814901ac1a5459ed21fca7594e42, type: 3}
+  - {fileID: 698779319, guid: 232c814901ac1a5459ed21fca7594e42, type: 3}
+  - {fileID: -1974474654, guid: 232c814901ac1a5459ed21fca7594e42, type: 3}
+  run:
+  - {fileID: -827381244, guid: 232c814901ac1a5459ed21fca7594e42, type: 3}
+  - {fileID: -784577684, guid: 232c814901ac1a5459ed21fca7594e42, type: 3}
+  - {fileID: -1223949351, guid: 232c814901ac1a5459ed21fca7594e42, type: 3}
+  - {fileID: -1451977160, guid: 232c814901ac1a5459ed21fca7594e42, type: 3}
+  - {fileID: 555819020, guid: 232c814901ac1a5459ed21fca7594e42, type: 3}
+  punch:
+  - {fileID: 1221525014, guid: 232c814901ac1a5459ed21fca7594e42, type: 3}
+  - {fileID: -2125778415, guid: 232c814901ac1a5459ed21fca7594e42, type: 3}
+  - {fileID: -1659605119, guid: 232c814901ac1a5459ed21fca7594e42, type: 3}
+  - {fileID: 820910951, guid: 232c814901ac1a5459ed21fca7594e42, type: 3}
+  - {fileID: 387365675, guid: 232c814901ac1a5459ed21fca7594e42, type: 3}
+  jump: {fileID: 152336647, guid: 232c814901ac1a5459ed21fca7594e42, type: 3}
+  fall: {fileID: 1923031333, guid: 232c814901ac1a5459ed21fca7594e42, type: 3}

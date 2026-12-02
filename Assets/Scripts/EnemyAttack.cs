@@ -5,6 +5,11 @@ public class EnemyAttack : MonoBehaviour
 {
     // How close the player must be for an attack
     public float attackRange = 1.5f;
+    [Header("Melee hitbox")]
+    public float meleeReach = 0.22f;
+    public float meleeWindup = 0.25f;
+    private Collider2D bodyHitbox;
+    private Collider2D playerHitbox;
 
     // How much damage each attack deals
     public int attackDamage = 10;
@@ -36,6 +41,7 @@ public class EnemyAttack : MonoBehaviour
     // Runs once when the game starts
     void Start()
     {
+        bodyHitbox = GetComponent<Collider2D>();
         nextAttackTime = Time.time + attackCooldown;
         enemyVisual = GetComponent<SpriteRenderer>();
         if (enemyVisual != null) originalColor = enemyVisual.color;
@@ -48,6 +54,7 @@ public class EnemyAttack : MonoBehaviour
             player = playerObject.transform;
 
             playerHealth = playerObject.GetComponent<PlayerHealth>();
+            playerHitbox = playerObject.GetComponent<Collider2D>();
         }
     }
 
@@ -67,13 +74,12 @@ public class EnemyAttack : MonoBehaviour
         );
 
         // Check whether the player is close enough
-        bool playerInRange = distanceToPlayer <=
-            (shootsProjectiles ? projectileRange : attackRange);
+        bool playerInRange = shootsProjectiles ? distanceToPlayer <= projectileRange && HasClearHitPath() : InMeleeHitbox();
 
         // Check whether the attack cooldown has finished
         bool canAttack = Time.time >= nextAttackTime;
 
-        if (shootsProjectiles && IsWindingUp)
+        if (IsWindingUp)
         {
             if (!playerInRange)
             {
@@ -82,7 +88,7 @@ public class EnemyAttack : MonoBehaviour
                 return;
             }
             if (enemyVisual != null)
-                enemyVisual.color = Color.Lerp(originalColor, Color.white,
+                enemyVisual.color = Color.Lerp(originalColor, new Color(1f, 0.45f, 0.1f),
                     0.5f + 0.5f * Mathf.Sin(Time.time * 35f));
             if (Time.time >= fireAt)
             {
@@ -95,19 +101,17 @@ public class EnemyAttack : MonoBehaviour
         // Attack only when both conditions are true
         if (playerInRange && canAttack)
         {
-            if (shootsProjectiles)
-            {
                 IsWindingUp = true;
                 aimedDirection = (player.position - transform.position).normalized;
-                fireAt = Time.time + Mathf.Max(0.1f, warningDuration);
-            }
-            else AttackPlayer();
+                fireAt = Time.time + (shootsProjectiles ? Mathf.Max(0.1f, warningDuration) : Mathf.Max(0.1f, meleeWindup));
+                if (!shootsProjectiles) GetComponent<EnemyAppearance>()?.PlayAttack();
         }
     }
 
     // Handles the enemy's attack
     void AttackPlayer()
     {
+        GetComponent<EnemyAppearance>()?.PlayAttack();
         if (shootsProjectiles)
         {
             Vector2 direction = IsWindingUp ? aimedDirection :
@@ -116,6 +120,7 @@ public class EnemyAttack : MonoBehaviour
                 direction = Vector2.right;
 
             var shot = new GameObject("Enemy Projectile");
+            GameAudio.Play(GameSound.EnemyShoot);
             shot.transform.position = transform.position;
             shot.transform.localScale = Vector3.one * 0.28f;
             var visual = shot.AddComponent<SpriteRenderer>();
@@ -128,7 +133,8 @@ public class EnemyAttack : MonoBehaviour
             return;
         }
 
-        // Deal damage using the player's existing health system
+        // The player can leave the strike area during the wind-up.
+        if (!InMeleeHitbox()) return;
         playerHealth.TakeDamage(attackDamage);
 
         // Set the time when the enemy can attack again
@@ -138,6 +144,28 @@ public class EnemyAttack : MonoBehaviour
         Debug.Log("Enemy attacked! Player took " +
                   attackDamage + " damage.");
     }
+    private bool InMeleeHitbox()
+    {
+        if (bodyHitbox == null || playerHitbox == null || playerHealth.IsGameOver) return false;
+        var a = bodyHitbox.bounds;
+        var b = playerHitbox.bounds;
+        float gap = Mathf.Max(0f, Mathf.Max(a.min.x - b.max.x, b.min.x - a.max.x));
+        float overlap = Mathf.Min(a.max.y, b.max.y) - Mathf.Max(a.min.y, b.min.y);
+        return gap <= meleeReach && overlap >= Mathf.Min(a.size.y, b.size.y) * 0.3f && HasClearHitPath();
+    }
+
+    private bool HasClearHitPath()
+    {
+        if (bodyHitbox == null || playerHitbox == null) return false;
+        foreach (var hit in Physics2D.LinecastAll(bodyHitbox.bounds.center, playerHitbox.bounds.center))
+        {
+            var other = hit.collider;
+            if (other.isTrigger || other.GetComponentInParent<EnemyHealth>() != null || other.GetComponentInParent<PlayerHealth>() != null) continue;
+            return false;
+        }
+        return true;
+    }
+
     void CancelWarning()
     {
         IsWindingUp = false;

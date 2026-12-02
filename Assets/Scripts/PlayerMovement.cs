@@ -13,8 +13,29 @@ public class PlayerMovement : MonoBehaviour
     private float lastJumpPressedTime = float.NegativeInfinity;
     private float ignoreGroundUntil;
     private readonly RaycastHit2D[] groundHits = new RaycastHit2D[12];
+    public int JumpCount { get; private set; }
+    private bool wasGrounded;
+    private PhysicsMaterial2D movementMaterial;
 
-    void Awake() { rb = GetComponent<Rigidbody2D>(); }
+    void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        // Sideways input must not create wall friction that cancels gravity.
+        movementMaterial = new PhysicsMaterial2D("Player frictionless movement")
+        {
+            friction = 0f,
+            frictionCombine = PhysicsMaterialCombine2D.Multiply,
+            bounciness = 0f
+        };
+        rb.sharedMaterial = movementMaterial;
+        foreach (var collider in GetComponents<Collider2D>())
+            collider.sharedMaterial = movementMaterial;
+    }
+
+    void OnDestroy()
+    {
+        if (movementMaterial != null) Destroy(movementMaterial);
+    }
 
     void Update()
     {
@@ -30,6 +51,7 @@ public class PlayerMovement : MonoBehaviour
         var filter = new ContactFilter2D();
         filter.useTriggers = false;
         int count = rb.Cast(Vector2.down, filter, groundHits, 0.06f);
+        bool grounded = false;
         if (Time.time >= ignoreGroundUntil && rb.linearVelocity.y <= 0.1f)
         {
             for (int i = 0; i < count; i++)
@@ -37,10 +59,13 @@ public class PlayerMovement : MonoBehaviour
                 if (groundHits[i].normal.y > 0.5f && groundHits[i].collider.CompareTag("Ground"))
                 {
                     lastGroundedTime = Time.time;
+                    grounded = true;
                     break;
                 }
             }
         }
+        if (grounded && !wasGrounded && rb.linearVelocity.y > -20f) GameAudio.Play(GameSound.Land);
+        wasGrounded = grounded;
         rb.linearVelocity = new Vector2(horizontalInput * moveSpeed, rb.linearVelocity.y);
         bool bufferedJump = Time.time - lastJumpPressedTime <= jumpBufferTime;
         bool canJump = Time.time - lastGroundedTime <= coyoteTime;
@@ -48,6 +73,8 @@ public class PlayerMovement : MonoBehaviour
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            JumpCount++;
+            GameAudio.Play(GameSound.Jump);
             lastJumpPressedTime = float.NegativeInfinity;
             lastGroundedTime = float.NegativeInfinity;
             ignoreGroundUntil = Time.time + 0.1f;
