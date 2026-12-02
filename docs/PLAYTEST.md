@@ -1,5 +1,7 @@
 # Playtest checklist
 
+See [TESTING.md](TESTING.md) for the expanded procedure, explicit actions/expected results, and result-record template.
+
 These are manual acceptance checks for the current prototype, not an automated test report. Leave items unchecked until a tester verifies them.
 
 Record the commit, Unity version, class, level, and any reproduction steps when reporting a problem.
@@ -56,3 +58,4 @@ For each combination, verify the finish is reachable, all coins are obtainable, 
 - [ ] Text remains readable at the supported window sizes.
 - [ ] Quit closes the standalone application.
 - [ ] No missing assets, missing scripts, or unexpected Console/player-log errors appear.
+

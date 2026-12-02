@@ -73,6 +73,7 @@ public class PlayerHealth : MonoBehaviour
     public void TakeDamage(int damage)
     {
         if (damage <= 0 || IsInvincible || IsGameOver) return;
+        GameAudio.Play(GameSound.Hurt);
 
         currentHealth -= damage;
         currentHealth = Mathf.Max(currentHealth, 0);
@@ -91,6 +92,7 @@ public class PlayerHealth : MonoBehaviour
     void Die()
     {
         if (IsGameOver) return;
+        GameAudio.Play(GameSound.Death);
         LivesRemaining = Mathf.Max(0, LivesRemaining - 1);
 
         rb.linearVelocity = Vector2.zero;
@@ -130,6 +132,7 @@ public class PlayerHealth : MonoBehaviour
         if (progress != null) progress.Notify(CheckpointIndex > 0 ? "Back to checkpoint" : "Back to the start");
 
         Debug.Log("Player respawned! Health: " + currentHealth);
+        GameAudio.Play(GameSound.Respawn);
     }
 
     public bool SetCheckpoint(int index, Vector2 position)
@@ -143,6 +146,19 @@ public class PlayerHealth : MonoBehaviour
         return true;
     }
 
+    public void PrepareArena(bool secretUpgrade)
+    {
+        if (IsGameOver) return;
+        currentHealth = secretUpgrade ? Mathf.CeilToInt(maxHealth * 0.5f) : maxHealth;
+        LivesRemaining = secretUpgrade ? 1 : 3;
+        invincibleUntil = Time.time + respawnProtectionDuration;
+        flashUntil = 0f;
+        rb.linearVelocity = Vector2.zero;
+        GetComponent<PlayerMovement>()?.ResetAfterRespawn();
+        GetComponent<PlayerAttack>()?.SetArenaUpgrade(secretUpgrade);
+        if (!secretUpgrade) GetComponent<PlayerProgress>()?.Notify("RESTORED - FULL HEALTH AND 3 LIVES", 4f);
+    }
+
     void OnDisable()
     {
         if (visual != null) visual.color = originalColor;
@@ -152,8 +168,13 @@ public class PlayerHealth : MonoBehaviour
     {
         if (other.gameObject.name == "DamageHazard")
         {
+            int previousHealth = currentHealth;
+            int previousLives = LivesRemaining;
             TakeDamage(25);
+            if (currentHealth < previousHealth || LivesRemaining < previousLives)
+                other.GetComponent<CorruptedCrystalHazard>()?.Flash();
         }
     }
 }
+
 

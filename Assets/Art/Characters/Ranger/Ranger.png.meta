@@ -1,0 +1,681 @@
+fileFormatVersion: 2
+guid: c3607254b61075c4fb0a944bee3ee021
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5081659279774951377
+    second: Ranger_0
+  - first:
+      213: 500804208115933777
+    second: Ranger_1
+  - first:
+      213: -6148606654537804165
+    second: Ranger_2
+  - first:
+      213: 2984787494311394480
+    second: Ranger_3
+  - first:
+      213: -4102079186490945952
+    second: Ranger_4
+  - first:
+      213: 821892475539588555
+    second: Ranger_5
+  - first:
+      213: 4029654208264454249
+    second: Ranger_6
+  - first:
+      213: 8731131484563882893
+    second: Ranger_7
+  - first:
+      213: -770712811553807663
+    second: Ranger_8
+  - first:
+      213: 7810926436529389891
+    second: Ranger_9
+  - first:
+      213: -7470347419032079781
+    second: Ranger_10
+  - first:
+      213: 7802138971786849682
+    second: Ranger_11
+  - first:
+      213: 6937226219196916774
+    second: Ranger_12
+  - first:
+      213: 5805359055575668274
+    second: Ranger_13
+  - first:
+      213: -8613082590478489712
+    second: Ranger_14
+  - first:
+      213: -547938457495426257
+    second: Ranger_15
+  - first:
+      213: -3893987502279577668
+    second: Ranger_16
+  - first:
+      213: -7687416740918857373
+    second: Ranger_17
+  - first:
+      213: 8044700752990005976
+    second: Ranger_18
+  - first:
+      213: -5300674829248404451
+    second: Ranger_19
+  - first:
+      213: -3733788544237444583
+    second: Ranger_20
+  - first:
+      213: 4760823318602138903
+    second: Ranger_21
+  - first:
+      213: 1178818959759809482
+    second: Ranger_22
+  - first:
+      213: -8294389376412623786
+    second: Ranger_23
+  - first:
+      213: 4474423513285166623
+    second: Ranger_24
+  - first:
+      213: 2500400047532463441
+    second: Ranger_25
+  - first:
+      213: 2995989105781935963
+    second: Ranger_26
+  - first:
+      213: 7819998157755066535
+    second: Ranger_27
+  - first:
+      213: -7920783456912978404
+    second: Ranger_28
+  - first:
+      213: -183149546959583480
+    second: Ranger_29
+  - first:
+      213: -1534886881565752991
+    second: Ranger_30
+  - first:
+      213: 2078960641041806359
+    second: Ranger_31
+  - first:
+      213: -5148410415587398201
+    second: Ranger_32
+  - first:
+      213: 1923620690450873034
+    second: Ranger_33
+  - first:
+      213: -3856997302503093124
+    second: Ranger_34
+  - first:
+      213: 5811614096973671151
+    second: Ranger_35
+  - first:
+      213: 6309018858019358544
+    second: Ranger_36
+  - first:
+      213: 6607727678250635549
+    second: Ranger_37
+  - first:
+      213: -521038832574656932
+    second: Ranger_38
+  - first:
+      213: -1599828839191182211
+    second: Ranger_39
+  - first:
+      213: -1627770621725952854
+    second: Ranger_40
+  - first:
+      213: -2213003667119386565
+    second: Ranger_41
+  - first:
+      213: 6797152355443185556
+    second: Ranger_42
+  - first:
+      213: -2662311456328781877
+    second: Ranger_43
+  - first:
+      213: -3708574111692612860
+    second: Ranger_44
+  - first:
+      213: 9166265972223924738
+    second: Ranger_45
+  - first:
+      213: -3022384907185651638
+    second: Ranger_46
+  - first:
+      213: 1567117142631436640
+    second: Ranger_47
+  - first:
+      213: -2731684447484605788
+    second: Ranger_48
+  - first:
+      213: 8576422100358080312
+    second: Ranger_49
+  - first:
+      213: 8071799966120488947
+    second: Ranger_50
+  - first:
+      213: 7085267009727173666
+    second: Ranger_51
+  - first:
+      213: 3205672575456148
+    second: Ranger_52
+  - first:
+      213: -1985562403451893069
+    second: Ranger_53
+  - first:
+      213: 40788928851776162
+    second: Ranger_54
+  - first:
+      213: 5804227004189105655
+    second: Ranger_55
+  - first:
+      213: 6647265122233508177
+    second: Ranger_56
+  - first:
+      213: 2268070127763914797
+    second: Ranger_57
+  - first:
+      213: -1279889999473933642
+    second: Ranger_58
+  - first:
+      213: -3143491856034587132
+    second: Ranger_59
+  - first:
+      213: -1285050508061708717
+    second: Ranger_60
+  - first:
+      213: -2804990756985596855
+    second: Ranger_61
+  - first:
+      213: 49410677147570713
+    second: Ranger_62
+  - first:
+      213: -4431127341715302713
+    second: Ranger_63
+  - first:
+      213: 8382843606368640982
+    second: Ranger_64
+  - first:
+      213: -2902252594367565001
+    second: Ranger_65
+  - first:
+      213: -500021580986717816
+    second: Ranger_66
+  - first:
+      213: 1801517983982411589
+    second: Ranger_67
+  - first:
+      213: -888210481742177737
+    second: Ranger_68
+  - first:
+      213: -2971239755631271023
+    second: Ranger_69
+  - first:
+      213: 4780423802972358259
+    second: Ranger_70
+  - first:
+      213: -7752952759139767372
+    second: Ranger_71
+  - first:
+      213: -4438016854734086060
+    second: Ranger_72
+  - first:
+      213: 6276159444418450073
+    second: Ranger_73
+  - first:
+      213: -6855156197920865181
+    second: Ranger_74
+  - first:
+      213: -2506081719905816124
+    second: Ranger_75
+  - first:
+      213: 8405335189855407569
+    second: Ranger_76
+  - first:
+      213: 6576266943857800515
+    second: Ranger_77
+  - first:
+      213: -1947259873167401370
+    second: Ranger_78
+  - first:
+      213: 1861014792975940776
+    second: Ranger_79
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 28
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Ranger_Idle_0
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 288
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbc3a7576e4908842827c89b532c4d77
+      internalID: 29112712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ranger_Idle_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 288
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e16d39cfdd510a429ccecdec54512e5
+      internalID: -385171727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ranger_Idle_2
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 288
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 493eb5468e780da4b88ed41c2eee44a3
+      internalID: 360451049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ranger_Run_0
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 224
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 212370cece9c1314aa96fd7ac7b19eef
+      internalID: -1095960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ranger_Run_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 224
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28f6de35f5ba9bd4e85d40c1ae4e5be1
+      internalID: 1191557289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ranger_Run_2
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 224
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6dd3eb7dd30378c41ab349edc1a1752a
+      internalID: -2118775182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ranger_Run_3
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 224
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5e6b5684ac593e429bbd81d61da7b42
+      internalID: -271336540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ranger_Run_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 224
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 202a2392efb9f764e9123159a436ce24
+      internalID: 1988118216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ranger_Run_5
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 224
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b8783dd82948c7408540da10291604a
+      internalID: -1418648197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ranger_Shoot_0
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 128
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 759cb147a9ab9834480a58c24f1fd1f0
+      internalID: -1033471215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ranger_Shoot_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f7a3847ae17b0e43ab2319f35d0a4fd
+      internalID: -140621061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ranger_Shoot_2
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 128
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6568af870446bd449bda76ac02821f9
+      internalID: -41180512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ranger_Shoot_3
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 128
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8350a23575fea249947506473b190e5
+      internalID: 1643686737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ranger_Shoot_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.03125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4bff47222ea13d42978b20daea2b61c
+      internalID: -1969606829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f90734ab2153cd647a6fb0816b7f31af
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Ranger_Idle_0: 29112712
+      Ranger_Idle_1: -385171727
+      Ranger_Idle_2: 360451049
+      Ranger_Run_0: -1095960
+      Ranger_Run_1: 1191557289
+      Ranger_Run_2: -2118775182
+      Ranger_Run_3: -271336540
+      Ranger_Run_4: 1988118216
+      Ranger_Run_5: -1418648197
+      Ranger_Shoot_0: -1033471215
+      Ranger_Shoot_1: -140621061
+      Ranger_Shoot_2: -41180512
+      Ranger_Shoot_3: 1643686737
+      Ranger_Shoot_4: -1969606829
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

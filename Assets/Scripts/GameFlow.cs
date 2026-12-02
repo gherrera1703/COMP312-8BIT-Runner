@@ -7,6 +7,7 @@ using UnityEngine.EventSystems;
 public class GameFlow : MonoBehaviour
 {
     public TMP_FontAsset font;
+    public Sprite titleBackdrop;
     public bool IsPaused { get; private set; }
     public bool HasWon { get; private set; }
     private Canvas canvas;
@@ -16,6 +17,7 @@ public class GameFlow : MonoBehaviour
     private LevelInfo level;
     private bool loading;
     private bool choosingClass;
+    private bool choosingArena;
 
     void Start()
     {
@@ -48,7 +50,7 @@ public class GameFlow : MonoBehaviour
 
     void Update()
     {
-        if (health == null || health.IsGameOver || HasWon || choosingClass) return;
+        if (health == null || health.IsGameOver || HasWon || choosingClass || choosingArena) return;
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             if (IsPaused) Resume();
@@ -58,6 +60,7 @@ public class GameFlow : MonoBehaviour
 
     void NewPage(string heading, string subtitle = "")
     {
+        if (progress != null) progress.Notify("", 0f);
         if (page != null)
         {
             page.SetActive(false);
@@ -105,17 +108,15 @@ public class GameFlow : MonoBehaviour
         var button = go.GetComponent<UnityEngine.UI.Button>();
         button.targetGraphic = image;
         button.interactable = enabled;
-        button.onClick.AddListener(action);
+        button.onClick.AddListener(() => { GameAudio.Play(GameSound.Click);action(); });
         Label(go.transform, caption, 0, 24, new Vector2(500, 54), enabled ? new Color(0.02f, 0.05f, 0.09f) : Color.gray);
     }
 
     public void ShowTitle()
     {
-        NewPage("8-BIT RUNNER", "Three main levels. Three lives per level. One hidden challenge.");
-        Button(page.transform, "PLAY", 35, () => LoadLevel(1));
-        Button(page.transform, "LEVEL SELECT", -40, ShowLevelSelect);
-        Button(page.transform, "CONTROLS", -115, ShowControls);
-        Button(page.transform, "QUIT", -190, Quit);
+        NewPage("", "");
+        page.AddComponent<TitleScreenView>().Build(font, titleBackdrop,
+            () => LoadLevel(1), ShowLevelSelect, ShowControls, ShowSound, Quit);
     }
 
     public void ShowClassSelection(int targetLevel)
@@ -126,8 +127,32 @@ public class GameFlow : MonoBehaviour
         Button(page.transform, "RANGER - GUN / 20 DAMAGE", 45, () => ChooseClass(PlayerClass.Ranger, targetLevel));
         Button(page.transform, "FIGHTER - FISTS / 30 DAMAGE", -25, () => ChooseClass(PlayerClass.Fighter, targetLevel));
         Button(page.transform, "SWORDSMAN - SWORD / 30 DAMAGE", -95, () => ChooseClass(PlayerClass.Swordsman, targetLevel));
-        Label(page.transform, "Ranger upgrade: faster shots, longer range, no reload\nFighter upgrade: faster punches, double knockback\nSwordsman upgrade: faster slashes, shockwaves", -205, 22, new Vector2(1000, 115), Color.white);
+        Label(page.transform, "Ranger upgrade: faster shots, longer range, stronger knockback, no reload\nFighter upgrade: faster punches, double knockback\nSwordsman upgrade: faster slashes, red crescent shockwaves", -205, 22, new Vector2(1000, 115), Color.white);
         Button(page.transform, "MAIN MENU", -270, GoToTitle);
+    }
+
+    public void ShowArenaPreparation(System.Action<bool> choose)
+    {
+        if (choosingArena || health == null || health.IsGameOver) return;
+        choosingArena = true;
+        Time.timeScale = 0f;
+        if (progress != null) progress.Notify("", 0f);
+        NewPage("BEFORE YOU ENTER", "Choose your preparation for the final chamber.");
+        var safe = "RESTORE: FULL HEALTH / 3 LIVES";
+        var risky = "SECRET LEVEL 3: HALF HEALTH / 1 LIFE";
+        Button(page.transform, safe, 35, () => FinishArenaPreparation(false, choose));
+        Button(page.transform, risky, -55, () => FinishArenaPreparation(true, choose));
+        Label(page.transform, "Restore keeps your current class abilities.\nSecret Level 3 grants upgraded abilities and TRIPLE DAMAGE.\nYour choice lasts for this level. Restarting lets you choose again.",
+            -180, 22, new Vector2(1100, 130), new Color(0.9f, 0.92f, 1f));
+    }
+
+    private void FinishArenaPreparation(bool secret, System.Action<bool> choose)
+    {
+        if (!choosingArena) return;
+        choosingArena = false;
+        if (page != null) { page.SetActive(false); Destroy(page); }
+        choose(secret);
+        Time.timeScale = 1f;
     }
 
     void ChooseClass(PlayerClass choice, int targetLevel)
@@ -168,10 +193,12 @@ public class GameFlow : MonoBehaviour
         IsPaused = true;
         Time.timeScale = 0f;
         NewPage("PAUSED", "LEVEL " + level.levelNumber + "  /  " + level.levelTitle);
-        Button(page.transform, "RESUME", 35, Resume);
-        Button(page.transform, "CONTROLS", -40, ShowControls);
-        Button(page.transform, "RESTART LEVEL", -115, RestartLevel);
-        Button(page.transform, "MAIN MENU", -190, GoToTitle);
+        Button(page.transform, "RESUME", 60, Resume);
+        Button(page.transform, "CONTROLS", -5, ShowControls);
+        Button(page.transform, "SOUND", -70, ShowSound);
+        if (level.levelNumber == 1) Button(page.transform, "REPLAY TUTORIAL", -135, () => { FirstLevelTutorial.RestartCurrent();Resume(); });
+        Button(page.transform, "RESTART LEVEL", -200, RestartLevel);
+        Button(page.transform, "MAIN MENU", -265, GoToTitle);
     }
 
     public void Resume()
@@ -181,10 +208,37 @@ public class GameFlow : MonoBehaviour
         if (page != null) { page.SetActive(false); Destroy(page); }
     }
 
+    public void ShowSound()
+    {
+        NewPage("SOUND", "Original chiptune music and retro sound effects.");
+        Label(page.transform, "MUSIC", 85, 25, new Vector2(800,40), Color.white);
+        VolumeSlider("Music Volume", 30, GameAudio.MusicVolume, value => GameAudio.SetMusicVolume(value));
+        Label(page.transform, "SOUND EFFECTS", -55, 25, new Vector2(800,40), Color.white);
+        VolumeSlider("Sound Effects Volume", -110, GameAudio.SfxVolume, value => GameAudio.SetSfxVolume(value));
+        Label(page.transform, "Slide all the way left to mute. Your settings are saved.", -175, 20, new Vector2(1000,45), Color.white);
+        Button(page.transform, "BACK", -245, health == null ? (UnityEngine.Events.UnityAction)ShowTitle : ShowPause);
+    }
+
+    void VolumeSlider(string name, float y, float value, UnityEngine.Events.UnityAction<float> changed)
+    {
+        var go = new GameObject(name, typeof(RectTransform), typeof(UnityEngine.UI.Image), typeof(UnityEngine.UI.Slider));
+        go.transform.SetParent(page.transform, false);
+        var rect = go.GetComponent<RectTransform>();rect.anchorMin = rect.anchorMax = new Vector2(.5f,.5f);rect.anchoredPosition = new Vector2(0,y);rect.sizeDelta = new Vector2(520,24);
+        go.GetComponent<UnityEngine.UI.Image>().color = new Color(.15f,.22f,.3f);
+        var fill = new GameObject("Fill",typeof(RectTransform),typeof(UnityEngine.UI.Image));fill.transform.SetParent(go.transform,false);
+        var fillRect = fill.GetComponent<RectTransform>();fillRect.anchorMin = Vector2.zero;fillRect.anchorMax = Vector2.one;fillRect.offsetMin = fillRect.offsetMax = Vector2.zero;
+        fill.GetComponent<UnityEngine.UI.Image>().color = new Color(.15f,.8f,.75f);fill.GetComponent<UnityEngine.UI.Image>().raycastTarget = false;
+        var handle = new GameObject("Handle",typeof(RectTransform),typeof(UnityEngine.UI.Image));handle.transform.SetParent(go.transform,false);
+        var handleRect = handle.GetComponent<RectTransform>();handleRect.sizeDelta = new Vector2(24,40);handle.GetComponent<UnityEngine.UI.Image>().color = Color.white;
+        var slider = go.GetComponent<UnityEngine.UI.Slider>();slider.fillRect = fillRect;slider.handleRect = handleRect;slider.targetGraphic = handle.GetComponent<UnityEngine.UI.Image>();
+        slider.minValue = 0;slider.maxValue = 1;slider.SetValueWithoutNotify(value);slider.onValueChanged.AddListener(changed);
+    }
+
     public void CompleteLevel()
     {
         if (HasWon || health == null || health.IsGameOver) return;
         HasWon = true;
+        GameAudio.Play(GameSound.Victory);
         IsPaused = false;
         CampaignProgress.RecordCompletion(level.levelNumber, progress.Coins, progress.TotalCoins);
         ShowVictoryScreen();
@@ -233,3 +287,4 @@ public class GameFlow : MonoBehaviour
     }
     void OnDestroy() { Time.timeScale = 1f; }
 }
+

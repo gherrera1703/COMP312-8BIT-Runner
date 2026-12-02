@@ -8,6 +8,7 @@ public class EnemyHealth : MonoBehaviour
 
     // Current health remaining
     public int currentHealth;
+    public bool IsDead { get; private set; }
 
     // Controls how far the enemy gets pushed
     public float knockbackForce = 5f;
@@ -40,8 +41,10 @@ public class EnemyHealth : MonoBehaviour
         TakeDamage(damage, 1f);
     }
 
-    public void TakeDamage(int damage, float knockbackMultiplier)
+    public void TakeDamage(int damage, float knockbackMultiplier, Vector2? impactDirection = null)
     {
+        if (IsDead || damage <= 0) return;
+        GameAudio.Play(GameSound.Impact);
         // Reduce the enemy's health
         currentHealth = Mathf.Max(0, currentHealth - damage);
         FloatingFeedback.Show(transform.position + Vector3.up, "-" + damage, Color.yellow);
@@ -53,7 +56,7 @@ public class EnemyHealth : MonoBehaviour
         if (currentHealth <= 0)
         {
             Debug.Log("Enemy defeated!");
-            Destroy(gameObject);
+            Die();
             return;
         }
 
@@ -70,9 +73,9 @@ public class EnemyHealth : MonoBehaviour
             }
 
             // Determine which direction is away from the player
-            float direction =
-                transform.position.x >= player.transform.position.x
-                ? 1f : -1f;
+            float direction = impactDirection.HasValue && Mathf.Abs(impactDirection.Value.x) > 0.01f
+                ? Mathf.Sign(impactDirection.Value.x)
+                : transform.position.x >= player.transform.position.x ? 1f : -1f;
 
             // Clear existing velocity before knockback
             rb.linearVelocity = Vector2.zero;
@@ -87,4 +90,32 @@ public class EnemyHealth : MonoBehaviour
             );
         }
     }
+    private void Die()
+    {
+        IsDead = true;
+        var attack = GetComponent<EnemyAttack>();
+        if (attack != null) attack.enabled = false;
+        if (enemyPatrol != null) enemyPatrol.enabled = false;
+        foreach (Transform child in transform)
+            if (child.name != "Enemy Artwork") child.gameObject.SetActive(false);
+        if (rb != null)
+        {
+            rb.linearVelocity = new Vector2(0f, Mathf.Min(0f, rb.linearVelocity.y));
+            rb.angularVelocity = 0f;
+            rb.constraints = RigidbodyConstraints2D.FreezePositionX | RigidbodyConstraints2D.FreezeRotation;
+        }
+        // Keep ground collisions so bodies settle, but let characters walk through them.
+        foreach (var own in GetComponentsInChildren<Collider2D>())
+        {
+            foreach (var other in Object.FindObjectsByType<EnemyHealth>(FindObjectsSortMode.None))
+                if (other != this)
+                    foreach (var collider in other.GetComponentsInChildren<Collider2D>())
+                        Physics2D.IgnoreCollision(own, collider);
+            foreach (var player in Object.FindObjectsByType<PlayerHealth>(FindObjectsSortMode.None))
+                foreach (var collider in player.GetComponentsInChildren<Collider2D>())
+                    Physics2D.IgnoreCollision(own, collider);
+        }
+        GetComponent<EnemyAppearance>()?.PlayDeath();
+    }
 }
+

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9ecdb7e787034a4dac0df4ba9029ded, type: 3}
+  m_Name: GameAudioBank
+  m_EditorClassIdentifier: Assembly-CSharp::GameAudioBank
+  effects:
+  - {fileID: 8300000, guid: bb0312ef0485ef4458bb61d10b2662db, type: 3}
+  - {fileID: 8300000, guid: ca6690979ba663c498df91c6697b6f7a, type: 3}
+  - {fileID: 8300000, guid: 9b315c0bc60facc40959004829cf7efb, type: 3}
+  - {fileID: 8300000, guid: 604da399fa44a344ab561d0128de92b5, type: 3}
+  - {fileID: 8300000, guid: 0665aba9306c4e64b8d5164722fc6471, type: 3}
+  - {fileID: 8300000, guid: adb483a32d07d9f4baceda1d45ea64bc, type: 3}
+  - {fileID: 8300000, guid: a6c0b824e007aff4586b1e4f29a27c4c, type: 3}
+  - {fileID: 8300000, guid: 1ce26453a9beec84297ba343324186d1, type: 3}
+  - {fileID: 8300000, guid: e6d88891c845c3b438bb55518f157924, type: 3}
+  - {fileID: 8300000, guid: d09d2526aa30a4d4b96f22cb1734fe2d, type: 3}
+  - {fileID: 8300000, guid: 5cee38665058c3348bf6722dc5f61b26, type: 3}
+  - {fileID: 8300000, guid: 3a68602e25e4e754eb3fe0532882baca, type: 3}
+  - {fileID: 8300000, guid: 56eb55e11a70c7042bb2514cc67d96e2, type: 3}
+  - {fileID: 8300000, guid: 57cc461dc927e46429cd7b26a618eae9, type: 3}
+  - {fileID: 8300000, guid: f181ed02c9e93034c9b5bc15c6b53869, type: 3}
+  music:
+  - {fileID: 8300000, guid: c63b552a8c1f3ea4087810c5c31f3a37, type: 3}
+  - {fileID: 8300000, guid: c88146741d54cdd43acacc3017ad78a1, type: 3}
+  - {fileID: 8300000, guid: 7830766449592334093f3f1cf609be43, type: 3}
+  - {fileID: 8300000, guid: c67e0eecd3bb94c43895918891cd0a75, type: 3}
+  - {fileID: 8300000, guid: 980f44961e8df494b979bb42d9068494, type: 3}

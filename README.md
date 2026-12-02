@@ -9,7 +9,7 @@ A Unity 2D platform action game developed for COMP 312: Open Source Computing at
 
 ## Current status
 
-Playable prototype with placeholder graphics. The campaign, combat, classes, upgrades, and menus are implemented. Final art, sound, full difficulty balancing, and standalone-build testing remain in progress.
+Playable prototype with pixel-art characters and scenery, combat, classes, upgrades, menus, sound/music, and a first-level tutorial. The final boss is intentionally unfinished. Full balancing and comprehensive standalone playthrough testing remain in progress.
 
 ## Run the game
 
@@ -19,7 +19,7 @@ Playable prototype with placeholder graphics. The campaign, combat, classes, upg
 4. Open `Assets/Scenes/TitleScreen.unity` and press **Play**.
 5. Select **Play**, choose a class, and begin Level 1.
 
-The Unity Editor is currently required; a standalone release has not been published.
+The source project requires Unity. Windows and Mac demo packages have also been prepared separately; those demos may be older than the current source.
 
 ## Controls
 
@@ -52,7 +52,7 @@ All courses have fixed layouts. Later levels add more demanding platforming, ene
 | 1 | First Steps | `Assets/MainLevel.unity` | 28 | 3 |
 | 2 | High Road | `Assets/Scenes/Level2.unity` | 33 | 2 |
 | 3 | Sky Siege | `Assets/Scenes/Level3.unity` | 39 | 2 |
-| Secret | The Vault | `Assets/Scenes/SecretLevel.unity` | 45 | 1 |
+| Secret | The Vault | `Assets/Scenes/SecretLevel.unity` | 45 | 2 |
 
 Complete main levels in order to unlock the next one. To unlock **The Vault**, collect every coin **and finish** each of the three main levels: 100 main-level coins in total. Collecting only part of a level's coins does not count as a perfect clear.
 
@@ -85,7 +85,7 @@ Unity generates `Library`, `Temp`, `Logs`, and `UserSettings` locally; they are 
 
 Development checks have covered script compilation, menu navigation, scene loading, unlock logic, checkpoint/life handling, class damage and upgrades, Ranger reloading, and calculated jump reach. These checks do not replace a complete playthrough with every class.
 
-Use the [playtest checklist](docs/PLAYTEST.md) for the next testing pass. Priorities are class balance, enemy edge behavior, visual assets and animations, audio, and standalone-build verification.
+Use the [playtest checklist](docs/PLAYTEST.md) for the next testing pass. Priorities are class balance, enemy edge behavior, and complete standalone-build playthroughs.
 
 ## Built with
 
@@ -94,3 +94,18 @@ Unity, C#, TextMeshPro / uGUI, Git, and GitHub. The project includes Unity's Pip
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
+
+## Submission documentation
+
+Repository: https://github.com/gherrera1703/COMP312-8BIT-Runner
+
+- [Mission statement](MISSION.md)
+- [Changes from the pre-existing project and unfinished work](docs/CHANGES.md)
+- [Testing procedure with actions and expected results](docs/TESTING.md)
+- [Team contributions](docs/CONTRIBUTIONS.md)
+
+Sound settings are available on the title/pause menus. The level-one tutorial can be skipped or replayed from pause. Upgraded Swordsman shockwaves use red crescent sprites. Upgraded Ranger has stronger knockback than normal Ranger.
+
+The Vault includes an empty final laboratory chamber. Before entering, choose full health/three lives, or half health/one life with Secret Level 3: upgraded abilities and triple damage (Ranger 60, Fighter/Swordsman 90). No boss is implemented yet.
+
+For a Windows demo, distribute the complete build directory, including the Data folder, Mono runtime and DLLs. For macOS, preserve the full app bundle and executable permissions. Test the extracted package on the intended device.

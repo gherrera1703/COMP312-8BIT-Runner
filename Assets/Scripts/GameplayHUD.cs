@@ -20,7 +20,7 @@ public class GameplayHUD : MonoBehaviour
                          "    COINS " + progress.Coins + "/" + progress.TotalCoins +
                          "    " + (health.CheckpointIndex == 0 ? "START" : "CHECKPOINT " + health.CheckpointIndex) +
                          (attack == null ? "" : "\n" + attack.Class.ToString().ToUpperInvariant() +
-                         (attack.IsUpgraded ? "  LEVEL 2 - UPGRADED" : "  LEVEL 1 - UPGRADE AT " + progress.UpgradeThreshold + " COINS") +
+                         (attack.HasSecretUpgrade ? "  SECRET LEVEL 3 - TRIPLE DAMAGE" : attack.IsUpgraded ? "  LEVEL 2 - UPGRADED" : "  LEVEL 1 - UPGRADE AT " + progress.UpgradeThreshold + " COINS") +
                          (attack.Class != PlayerClass.Ranger ? "" : attack.IsUpgraded ? "    UNLIMITED AMMO" :
                          "    AMMO " + attack.RoundsRemaining + "/" + PlayerAttack.MagazineCapacity +
                          (attack.IsReloading ? " - RELOADING " + attack.ReloadRemaining.ToString("0.0") + "s" : "")));
