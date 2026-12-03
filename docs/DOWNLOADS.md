@@ -20,7 +20,7 @@ Open [GitHub Releases](https://github.com/gherrera1703/COMP312-8BIT-Runner/relea
 3. This student release is not signed/notarized with an Apple Developer certificate. If macOS blocks opening it, verify that you downloaded it from this repository, then use **System Settings → Privacy & Security → Open Anyway** if offered. Only approve it if you trust the source.
 4. The archive preserves executable permissions. If it says the application cannot be opened, extract the original release ZIP again with Archive Utility and preserve the complete `.app` bundle.
 
-The Universal app contains both Apple silicon and Intel executable architectures. A Mac runtime playthrough still needs confirmation on a Mac; building and checking its archive on Windows does not establish Mac compatibility by itself.
+The Universal app contains both Apple silicon and Intel executable architectures. On December 2, 2026, Giancarlo confirmed that the Mac version worked and ran smoothly. This is a successful user-reported runtime check; exact hardware, macOS version, and class/course coverage were not recorded. See [testing results](TEST_RESULTS.md).
 
 ## Controls
 

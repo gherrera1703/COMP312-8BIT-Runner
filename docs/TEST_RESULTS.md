@@ -2,6 +2,10 @@
 
 ## Final combined-version acceptance
 
+### Mac runtime confirmation
+
+On December 2, 2026, Giancarlo Herrera confirmed that the Mac version worked and ran smoothly. This records a successful user-reported Mac runtime playtest of the final release. Exact Mac model, macOS version, class, duration, and per-level checklist coverage were not supplied; this does not certify every Mac or every class/course combination. BUILD_INFO.json retains the verification state at build time; this user confirmation was received after publication.
+
 On December 2, 2026, Giancarlo Herrera reported that he had played the final combined game and that it worked well, and selected it as the final version. The gameplay source at acceptance was `7ca61b6`. This is a user-reported successful playthrough. Class, device, build type, and individual checklist results were not supplied, so the report does not mark all class/platform combinations as passed. The earlier controlled-check session below retains its original tested commit and scope.
 
 ## Session

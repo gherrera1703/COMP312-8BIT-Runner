@@ -15,6 +15,8 @@ Final course-project version. Giancarlo's and Shu's projects were successfully c
 
 Download a complete playable ZIP from the [latest GitHub release](https://github.com/gherrera1703/COMP312-8BIT-Runner/releases/latest). Unity is not needed to play these downloads.
 
+Mac runtime check: Giancarlo confirmed on December 2, 2026 that the Mac version worked and ran smoothly. See [testing results](docs/TEST_RESULTS.md) for the recorded scope.
+
 - [Windows PC — 64-bit](https://github.com/gherrera1703/COMP312-8BIT-Runner/releases/download/v1.0.0/8BitRunner-v1.0.0-Windows-x64.zip)
 - [Mac — Apple silicon and Intel](https://github.com/gherrera1703/COMP312-8BIT-Runner/releases/download/v1.0.0/8BitRunner-v1.0.0-macOS-Universal.zip)
 
