@@ -1,5 +1,9 @@
 # Test results — December 2, 2026
 
+## Final combined-version acceptance
+
+On December 2, 2026, Giancarlo Herrera reported that he had played the final combined game and that it worked well, and selected it as the final version. The gameplay source at acceptance was `7ca61b6`. This is a user-reported successful playthrough. Class, device, build type, and individual checklist results were not supplied, so the report does not mark all class/platform combinations as passed. The earlier controlled-check session below retains its original tested commit and scope.
+
 ## Session
 
 - Tester: Codex, using controlled Unity Editor checks; no human playthrough is attributed to Giancarlo Herrera or Shu Perez.

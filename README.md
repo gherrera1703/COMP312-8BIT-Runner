@@ -1,4 +1,3 @@
-<!-- Combined branch: see docs/MERGE_NOTES.md for the authoritative progression. -->
 # COMP 312 - 8-Bit Runner
 
 A Unity 2D platform action game developed for COMP 312: Open Source Computing at Loyola University Chicago.
@@ -10,7 +9,16 @@ A Unity 2D platform action game developed for COMP 312: Open Source Computing at
 
 ## Current status
 
-Playable prototype with pixel-art characters and scenery, combat, classes, upgrades, menus, sound/music, and a first-level tutorial. This branch includes the boss, scientist story, character animations, and laboratory ending from Shu alongside the latest gameplay fixes. See [merge notes](docs/MERGE_NOTES.md) for the six-scene campaign and verification. Full balancing and comprehensive standalone playthrough testing remain in progress.
+Final course-project version. Giancarlo's and Shu's projects were successfully combined, preserving the latest gameplay fixes alongside Shu's animations, scientist story, boss encounter, and laboratory ending. Giancarlo reported a successful playthrough and accepted this version on December 2, 2026. See [team contributions](docs/CONTRIBUTIONS.md), [merge notes](docs/MERGE_NOTES.md), and [testing results](docs/TEST_RESULTS.md) for details and testing limits.
+
+## Download and play
+
+Download a complete playable ZIP from the [latest GitHub release](https://github.com/gherrera1703/COMP312-8BIT-Runner/releases/latest). Unity is not needed to play these downloads.
+
+- [Windows PC — 64-bit](https://github.com/gherrera1703/COMP312-8BIT-Runner/releases/download/v1.0.0/8BitRunner-v1.0.0-Windows-x64.zip)
+- [Mac — Apple silicon and Intel](https://github.com/gherrera1703/COMP312-8BIT-Runner/releases/download/v1.0.0/8BitRunner-v1.0.0-macOS-Universal.zip)
+
+Extract the entire ZIP before launching. Windows users must keep the executable with its Data folder, runtime, and DLLs. Mac users must keep the complete `.app` bundle. See [download instructions](docs/DOWNLOADS.md). GitHub's automatically generated **Source code** ZIP is for development, not a playable build.
 
 ## Run the game
 
