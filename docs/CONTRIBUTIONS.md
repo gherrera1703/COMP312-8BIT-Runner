@@ -10,8 +10,9 @@ The team consists of Giancarlo Herrera and Shu Perez. This describes responsibil
 
 ## Shu Perez
 
-- Worked on sprites.
-- Helped test the game and identify issues.
+- Created player, NPC, Boss, and icon sprites.
+- Implemented idle, walking, jumping, attacking, turning, and hurt animations, including animation timing and transitions.
+- Implemented the first-time narrative introduction, conclusion, and animated scientist dialogue system, along with icon inventory visualization.
 - Worked with prototypes to explore and evaluate ideas.
 
 ## Successful project integration
