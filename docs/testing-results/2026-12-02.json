@@ -1,0 +1,227 @@
+{
+  "date": "2026-12-02",
+  "tester": "Codex (controlled Unity Editor checks)",
+  "gameCommit": "ad0c284de7f6d7f7b8dec81dd5f21254e86b4e45",
+  "unityVersion": "6000.6.0f1",
+  "platform": "Windows Editor",
+  "records": [
+    {
+      "check": "Console",
+      "output": {
+        "entries": [],
+        "cursor": 260,
+        "session": "fc1c781aa0984d16a588a329600abb69",
+        "returned": 0,
+        "dropped": false,
+        "reset": false,
+        "counts": {
+          "error": 0,
+          "warn": 37,
+          "log": 223
+        },
+        "groundTruth": {
+          "sampledUtc": "2026-12-02T07:49:54.0398404Z",
+          "ageMs": 109,
+          "compilationFailed": false,
+          "compiling": false,
+          "consoleErrors": 0,
+          "consoleWarnings": 0,
+          "consoleLogs": 42,
+          "seeded": true
+        }
+      }
+    },
+    {
+      "check": "OpenArenaChoiceTest",
+      "output": {
+        "arenaPrompt": true,
+        "paused": true,
+        "options": 2,
+        "menuTextFits": true
+      }
+    },
+    {
+      "check": "TestAudioAndTutorialStart",
+      "output": {
+        "effects": 15,
+        "music": 5,
+        "musicAdvances": true,
+        "soundPlays": true,
+        "muteWorks": true,
+        "settingsSliders": 2,
+        "tutorialLoaded": true
+      }
+    },
+    {
+      "check": "TestAudioSceneChanges",
+      "output": {
+        "skip": true,
+        "replay": true,
+        "noDuplicateManagers": true,
+        "sceneMusic": [
+          {
+            "scene": "Level2",
+            "track": "ForestTheme"
+          },
+          {
+            "scene": "Level3",
+            "track": "SkyTheme"
+          },
+          {
+            "scene": "SecretLevel",
+            "track": "LabTheme"
+          },
+          {
+            "scene": "TitleScreen",
+            "track": "MenuTheme"
+          }
+        ]
+      }
+    },
+    {
+      "check": "TestFairCombat",
+      "output": {
+        "distantMeleeSafe": true,
+        "jumpOverSafe": true,
+        "dodgeWorks": true,
+        "coverBlocksMelee": true,
+        "closeDamage": 20,
+        "bulletNearMissSafe": true,
+        "directBulletDamage": 10
+      }
+    },
+    {
+      "check": "TestReducedRangerKnockback",
+      "output": {
+        "normalKnockback": 3.25,
+        "upgradedKnockback": 8.75,
+        "damage": 20
+      }
+    },
+    {
+      "check": "TestReloadRespawn",
+      "output": {
+        "magazine": 10,
+        "reloadSeconds": 5.017357,
+        "reloadBlocks": true,
+        "upgradeCancelsReload": true,
+        "unlimitedShots": 12,
+        "fighterDamage": 30,
+        "fighterUpgradeKnockback": 2,
+        "startRespawn": true,
+        "checkpointRespawn": true,
+        "fallsKillWhileInvincible": true,
+        "gameOver": true,
+        "sceneReloadResetsLives": true
+      }
+    },
+    {
+      "check": "TestTitleRefresh",
+      "output": {
+        "titleTextFits": true,
+        "menuButtons": 5,
+        "levelSelect": true,
+        "controls": true,
+        "sound": true,
+        "play": true
+      }
+    },
+    {
+      "check": "TestTutorialProgress",
+      "output": {
+        "lessonsReached": 7,
+        "movement": true,
+        "jump": true,
+        "attack": true,
+        "coin": true,
+        "checkpoint": true,
+        "upgrade": true,
+        "goalText": true
+      }
+    },
+    {
+      "check": "TestWallSliding",
+      "output": {
+        "baselineDrop": 0.0,
+        "rightWallDrop": 5.473981,
+        "leftWallDrop": 5.473981,
+        "seconds": 0.6
+      }
+    },
+    {
+      "check": "ValidateArenaChoices",
+      "output": {
+        "restoreHealth": 100,
+        "restoreLives": 3,
+        "restoreRespawn": true,
+        "riskyHealth": 50,
+        "riskyLives": 1,
+        "rangerDamage": 60,
+        "fighterDamage": 90,
+        "swordDamage": 90,
+        "hud": true,
+        "riskyDeath": true,
+        "restartResets": true
+      }
+    },
+    {
+      "check": "ValidateCampaignPlay",
+      "output": {
+        "normalRangerKnockback": 3.25,
+        "upgradedRangerKnockback": 8.75,
+        "redCrescentsBothDirections": true,
+        "knockbackTrail": true,
+        "levels": [
+          {
+            "scene": "Level2",
+            "enemies": 7,
+            "coins": 33
+          },
+          {
+            "scene": "Level3",
+            "enemies": 9,
+            "coins": 39
+          },
+          {
+            "scene": "SecretLevel",
+            "enemies": 10,
+            "coins": 45
+          }
+        ],
+        "arenaCheckpoint": true,
+        "arenaLanding": true,
+        "arenaCamera": true,
+        "arenaEmpty": true
+      }
+    },
+    {
+      "check": "ValidateThemedHazards",
+      "output": [
+        {
+          "scene": "MainLevel",
+          "damage": 25,
+          "checkpointActivated": true,
+          "hazardSprite": "LevelHazards_0"
+        },
+        {
+          "scene": "Level2",
+          "damage": 25,
+          "checkpointActivated": true,
+          "hazardSprite": "LevelHazards_1"
+        },
+        {
+          "scene": "Level3",
+          "damage": 25,
+          "checkpointActivated": true,
+          "hazardSprite": "LevelHazards_2"
+        },
+        {
+          "scene": "SecretLevel",
+          "damage": 25,
+          "checkpointActivated": true,
+          "hazardSprite": "LevelHazards_3"
+        }
+      ]
+    }
+  ]
+}

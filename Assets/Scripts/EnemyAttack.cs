@@ -135,7 +135,7 @@ public class EnemyAttack : MonoBehaviour
 
         // The player can leave the strike area during the wind-up.
         if (!InMeleeHitbox()) return;
-        playerHealth.TakeDamage(attackDamage);
+        playerHealth.TakeDamage(attackDamage, player.position.x - transform.position.x);
 
         // Set the time when the enemy can attack again
         nextAttackTime = Time.time + attackCooldown;

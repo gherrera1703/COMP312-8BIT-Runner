@@ -29,7 +29,8 @@ public class GameOverController : MonoBehaviour
     {
         if (showing) return;
         showing = true;
-        summary.text = "No lives left\nCoins collected: " + progress.Coins + "/" + progress.TotalCoins;
+        summary.text = "No lives left" + (progress.TotalCoins > 0
+            ? "\nCoins collected: " + progress.Coins + "/" + progress.TotalCoins : "");
         panel.SetActive(true);
         foreach (var attack in FindObjectsByType<EnemyAttack>()) attack.enabled = false;
         foreach (var patrol in FindObjectsByType<EnemyPatrol>())
@@ -51,7 +52,11 @@ public class GameOverController : MonoBehaviour
     {
         if (restarting || health == null || !health.IsGameOver) return;
         restarting = true;
-        SceneManager.LoadScene(gameObject.scene.path);
+        var flow = FindAnyObjectByType<GameFlow>();
+        if (flow != null && flow.gameObject.scene == gameObject.scene)
+            flow.RestartLevel();
+        else
+            SceneManager.LoadScene(gameObject.scene.name);
     }
 
     void OnDestroy()

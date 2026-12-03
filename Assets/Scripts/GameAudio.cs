@@ -44,7 +44,7 @@ public class GameAudio : MonoBehaviour
     void OnDestroy() { SceneManager.sceneLoaded -= SceneLoaded; if (instance == this) instance = null; }
     void SceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        int track = scene.name == "MainLevel" ? 1 : scene.name == "Level2" ? 2 : scene.name == "Level3" ? 3 : scene.name == "SecretLevel" ? 4 : 0;
+        int track = scene.name == "MainLevel" ? 1 : scene.name == "Level2" ? 2 : scene.name == "Level3" ? 3 : (scene.name == "SecretLevel" || scene.name == "VaultLevel" || scene.name == "BossLevel") ? 4 : 0;
         if (bank != null && bank.music != null && track < bank.music.Length && music.clip != bank.music[track])
         {
             if (changingMusic != null) StopCoroutine(changingMusic);

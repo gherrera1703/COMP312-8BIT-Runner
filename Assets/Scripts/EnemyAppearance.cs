@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class EnemyAppearance : MonoBehaviour
 {
+    private const float DeathFramesPerSecond = 5f;
     public bool IsLizardman { get; private set; }
     private EnemyAnimationSet frames;
     private EnemyAttack combat;
@@ -36,10 +37,10 @@ public class EnemyAppearance : MonoBehaviour
         }
         body = child.GetComponent<SpriteRenderer>();
         body.sprite = frames.idle;
+        body.sharedMaterial = original.sharedMaterial;
         body.sortingLayerID = original.sortingLayerID;
         body.sortingOrder = original.sortingOrder;
         original.enabled = false;
-        original.color = Color.white;
     }
 
     void Start()
@@ -57,12 +58,13 @@ public class EnemyAppearance : MonoBehaviour
         if (heavy) { trailUntil = Time.time + 0.2f; nextTrailAt = Time.time; }
     }
 
-    public void PlayDeath()
+    public float PlayDeath()
     {
+        if (body == null || frames.death == null || frames.death.Length == 0) return 0f;
         dying = true;
         deathAt = Time.time;
-        original.color = Color.white;
-        if (body != null) body.sortingOrder = original.sortingOrder - 1;
+        body.sortingOrder = original.sortingOrder - 1;
+        return frames.death.Length / DeathFramesPerSecond;
     }
 
     void LateUpdate()
@@ -72,10 +74,10 @@ public class EnemyAppearance : MonoBehaviour
         {
             body.color = Color.white;
             if (frames.death != null && frames.death.Length > 0)
-                body.sprite = frames.death[Mathf.Min(Mathf.FloorToInt((Time.time - deathAt) * 5f), frames.death.Length - 1)];
+                body.sprite = frames.death[Mathf.Min(Mathf.FloorToInt((Time.time - deathAt) * DeathFramesPerSecond), frames.death.Length - 1)];
             return;
         }
-        body.color = original.color;
+        body.color = combat.IsWindingUp ? original.color : Color.white;
         if (Time.time < trailUntil && Time.time >= nextTrailAt)
         {
             HitAfterimage.Spawn(body);

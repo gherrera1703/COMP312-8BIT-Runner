@@ -1,5 +1,7 @@
 # Testing procedure
 
+Latest recorded session: [December 2, 2026 test results](TEST_RESULTS.md), including measured results, partial coverage, and remaining checks.
+
 ## Scope and setup
 
 This is a repeatable manual acceptance procedure, not a claim that all cases passed on every platform. Record the exact commit (or local-change state), tester, device/OS, Unity/build version, level, class, and date.
@@ -60,3 +62,4 @@ Targeted Editor checks during development covered compilation, menu callbacks, c
 - Expected versus actual behavior and reproduction steps:
 - Screenshot/log reference:
 - Remaining issues:
+

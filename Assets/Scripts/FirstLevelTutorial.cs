@@ -30,7 +30,7 @@ public class FirstLevelTutorial : MonoBehaviour
         canvasRoot.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;canvasRoot.GetComponent<Canvas>().sortingOrder = 80;
         var scaler = canvasRoot.GetComponent<CanvasScaler>();scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution = new Vector2(1280,720);scaler.matchWidthOrHeight = .5f;
         panel = new GameObject("Tutorial Prompt",typeof(RectTransform),typeof(Image));panel.transform.SetParent(canvasRoot.transform,false);
-        var rect = panel.GetComponent<RectTransform>();rect.anchorMin = rect.anchorMax = new Vector2(.5f,0f);rect.pivot = new Vector2(.5f,0f);rect.sizeDelta = new Vector2(1040,116);rect.anchoredPosition = new Vector2(0,20);
+        var rect = panel.GetComponent<RectTransform>();rect.anchorMin = rect.anchorMax = new Vector2(.5f,0f);rect.pivot = new Vector2(.5f,0f);rect.sizeDelta = new Vector2(1040,116);rect.anchoredPosition = new Vector2(0,210);
         panel.GetComponent<Image>().color = new Color(.025f,.055f,.1f,.95f);
         heading = Text("Lesson Heading",new Vector2(20,76),new Vector2(840,28),22,new Color(.3f,1f,.9f));
         message = Text("Lesson",new Vector2(20,15),new Vector2(830,56),20,Color.white);

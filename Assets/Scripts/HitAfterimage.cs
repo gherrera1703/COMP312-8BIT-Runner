@@ -11,6 +11,7 @@ public class HitAfterimage : MonoBehaviour
         go.transform.localScale = source.transform.lossyScale;
         var renderer = go.AddComponent<SpriteRenderer>();
         renderer.sprite = source.sprite; renderer.flipX = source.flipX;
+        renderer.sharedMaterial = source.sharedMaterial;
         renderer.sortingLayerID = source.sortingLayerID;
         renderer.sortingOrder = source.sortingOrder - 1;
         renderer.color = new Color(1f, 0.7f, 0.35f, 0.32f);

@@ -3,7 +3,10 @@ using UnityEngine;
 
 public class PlayerAttack : MonoBehaviour
 {
+    public event System.Action AttackAccepted;
+
     public KeyCode attackKey = KeyCode.J;
+    [SerializeField] private Sprite effectSprite;
     public const int MagazineCapacity = 10;
     public const float ReloadDuration = 5f;
     public int RoundsRemaining { get; private set; }
@@ -14,15 +17,18 @@ public class PlayerAttack : MonoBehaviour
     public bool HasSecretUpgrade { get; private set; }
     public int AttackCount { get; private set; }
     public PlayerClass Class { get; private set; }
-    public int Damage => (Class == PlayerClass.Ranger ? 20 : 30) * (HasSecretUpgrade ? 3 : 1);
+    private bool HasExtendedPunch => Class == PlayerClass.Fighter && IsUpgraded;
+    public int Damage => (Class == PlayerClass.Ranger ? 20 :
+        Class == PlayerClass.Fighter && IsUpgraded ? 60 : 30) * (HasSecretUpgrade ? 3 : 1);
     public float Cooldown => Class == PlayerClass.Ranger ? (IsUpgraded ? 0.28f : 0.5f) :
         Class == PlayerClass.Fighter ? (IsUpgraded ? 0.27f : 0.45f) : (IsUpgraded ? 0.36f : 0.6f);
     public float Range => Class == PlayerClass.Ranger ? (IsUpgraded ? 12f : 8f) :
-        Class == PlayerClass.Fighter ? 1.2f : 2.2f;
-    public float KnockbackMultiplier => Class == PlayerClass.Fighter && IsUpgraded ? 2f : 1f;
+        Class == PlayerClass.Fighter ? (HasExtendedPunch ? 1.8f : 1.2f) : 2.2f;
+    public float KnockbackMultiplier => HasExtendedPunch ? 2f : 1f;
     private float nextAttackTime;
-    private Sprite sprite;
+    private Sprite activeEffectSprite;
     private PlayerWeaponVisual weapon;
+    private PlayerCharacterAnimation bodyAnimation;
 
     void Start() { ApplyClass(ClassSelection.Selected); }
 
@@ -33,32 +39,19 @@ public class PlayerAttack : MonoBehaviour
         HasSecretUpgrade = false;
         nextAttackTime = 0f;
         ResetMagazine();
-        sprite = GetComponent<SpriteRenderer>().sprite;
+        bodyAnimation = GetComponent<PlayerCharacterAnimation>();
+        // Capture the legacy fallback before changing the body renderer.
+        if (effectSprite == null && activeEffectSprite == null)
+            activeEffectSprite = GetComponent<SpriteRenderer>().sprite;
+        if (effectSprite != null) activeEffectSprite = effectSprite;
         if (weapon != null) Destroy(weapon.gameObject);
+        weapon = null;
+        bodyAnimation?.ApplyClass(choice);
+        if (bodyAnimation != null && bodyAnimation.DrawsOwnWeapon) return;
         var go = new GameObject("Class Weapon");
         go.transform.SetParent(transform, false);
         weapon = go.AddComponent<PlayerWeaponVisual>();
-        weapon.Initialize(sprite, Class);
-        var appearance = GetComponent<RangerAppearance>();
-        if (appearance == null && Class == PlayerClass.Ranger)
-            appearance = gameObject.AddComponent<RangerAppearance>();
-        if (appearance != null)
-        {
-            appearance.SetClassActive(Class == PlayerClass.Ranger);
-        }
-        var swordsman = GetComponent<SwordsmanAppearance>();
-        if (swordsman == null && Class == PlayerClass.Swordsman)
-            swordsman = gameObject.AddComponent<SwordsmanAppearance>();
-        if (swordsman != null) swordsman.SetClassActive(Class == PlayerClass.Swordsman);
-        var fighter = GetComponent<FighterAppearance>();
-        if (fighter == null && Class == PlayerClass.Fighter)
-            fighter = gameObject.AddComponent<FighterAppearance>();
-        if (fighter != null) fighter.SetClassActive(Class == PlayerClass.Fighter);
-        bool characterArt = (appearance != null && appearance.IsActive) ||
-                            (swordsman != null && swordsman.IsActive) ||
-                            (fighter != null && fighter.IsActive);
-        GetComponent<SpriteRenderer>().enabled = !characterArt;
-        weapon.gameObject.SetActive(!characterArt);
+        weapon.Initialize(activeEffectSprite, Class);
     }
 
     void Update()
@@ -95,28 +88,27 @@ public class PlayerAttack : MonoBehaviour
         nextAttackTime = Time.time + Cooldown;
         AttackCount++;
         float direction = transform.localScale.x >= 0f ? 1f : -1f;
+        bodyAnimation?.PlayAttack(direction);
         if (Class == PlayerClass.Ranger)
         {
             GameAudio.Play(GameSound.Shoot);
             Projectile(direction, false, null);
-            GetComponent<RangerAppearance>()?.PlayShot();
             if (!IsUpgraded) RoundsRemaining--;
             if (!IsUpgraded && RoundsRemaining == 0)
             {
                 IsReloading = true;
                 reloadEndsAt = Time.time + ReloadDuration;
             }
+            AttackAccepted?.Invoke();
             return true;
         }
 
-        weapon.Swing(0.16f);
+        weapon?.Swing(0.16f);
         GameAudio.Play(Class == PlayerClass.Swordsman ? GameSound.Slash : GameSound.Punch);
-        if (Class == PlayerClass.Swordsman)
-            GetComponent<SwordsmanAppearance>()?.PlaySlash(IsUpgraded ? 0.2f : 0.3f);
-        else if (Class == PlayerClass.Fighter)
-            GetComponent<FighterAppearance>()?.PlayPunch(IsUpgraded ? 0.16f : 0.25f);
-        float center = Class == PlayerClass.Fighter ? 0.75f : 1.25f;
-        Vector2 size = new Vector2(Class == PlayerClass.Fighter ? 0.9f : 1.9f, 0.8f);
+        bool fighter = Class == PlayerClass.Fighter;
+        float center = fighter ? (HasExtendedPunch ? 1.05f : 0.75f) : 1.25f;
+        float width = fighter ? (HasExtendedPunch ? 1.5f : 0.9f) : 1.9f;
+        Vector2 size = new Vector2(width, 0.8f);
         Vector2 position = (Vector2)transform.position + Vector2.right * direction * center;
         var hitEnemies = new HashSet<EnemyHealth>();
         foreach (var hit in Physics2D.OverlapBoxAll(position, size, 0f))
@@ -127,6 +119,7 @@ public class PlayerAttack : MonoBehaviour
         }
         if (Class == PlayerClass.Swordsman && IsUpgraded)
             Projectile(direction, true, hitEnemies);
+        AttackAccepted?.Invoke();
         return true;
     }
 
@@ -136,7 +129,7 @@ public class PlayerAttack : MonoBehaviour
         shot.transform.position = transform.position + new Vector3(direction * 0.65f, 0f, -0.15f);
         shot.transform.localScale = wave ? new Vector3(0.22f, 0.85f, 1f) : new Vector3(0.3f, 0.12f, 1f);
         var visual = shot.AddComponent<SpriteRenderer>();
-        visual.sprite = sprite;
+        visual.sprite = activeEffectSprite;
         visual.color = wave ? Color.cyan : Color.yellow;
         visual.sortingOrder = 10;
         shot.AddComponent<PlayerProjectile>().Initialize(Vector2.right * direction,
@@ -168,4 +161,3 @@ public class PlayerAttack : MonoBehaviour
             "SECRET LEVEL 3!", new Color(1f, 0.35f, 0.85f), 2f, 5f, transform);
     }
 }
-

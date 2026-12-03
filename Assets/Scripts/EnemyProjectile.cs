@@ -35,7 +35,7 @@ public class EnemyProjectile : MonoBehaviour
             {
                 spent = true;
                 BulletImpact.Spawn(hit.point, true);
-                player.TakeDamage(damage);
+                player.TakeDamage(damage, direction.x);
                 Destroy(gameObject);
                 return;
             }

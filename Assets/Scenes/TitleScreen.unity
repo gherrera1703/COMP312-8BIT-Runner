@@ -150,6 +150,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameFlow
   font: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   titleBackdrop: {fileID: 21300000, guid: 514d19190b7726f4797a995ae758c8bc, type: 3}
+  scientistPortrait: {fileID: 0}
+  dialogueWordsPerMinute: 165
+  dialogueExtraSeconds: 1.25
+  dialogueMinimumSeconds: 3.5
+  scientistConclusion: 0
+  completionHeading: 
 --- !u!4 &768920633
 Transform:
   m_ObjectHideFlags: 0

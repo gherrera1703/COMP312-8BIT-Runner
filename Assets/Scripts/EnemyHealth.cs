@@ -8,7 +8,7 @@ public class EnemyHealth : MonoBehaviour
 
     // Current health remaining
     public int currentHealth;
-    public bool IsDead { get; private set; }
+    public virtual bool IsDead { get; protected set; }
 
     // Controls how far the enemy gets pushed
     public float knockbackForce = 5f;
@@ -41,7 +41,7 @@ public class EnemyHealth : MonoBehaviour
         TakeDamage(damage, 1f);
     }
 
-    public void TakeDamage(int damage, float knockbackMultiplier, Vector2? impactDirection = null)
+    public virtual void TakeDamage(int damage, float knockbackMultiplier, Vector2? impactDirection = null)
     {
         if (IsDead || damage <= 0) return;
         GameAudio.Play(GameSound.Impact);
@@ -59,6 +59,8 @@ public class EnemyHealth : MonoBehaviour
             Die();
             return;
         }
+
+        GetComponent<EnemyAppearance>()?.PlayHit(knockbackMultiplier > 1f);
 
         // Find the player to determine knockback direction
         GameObject player = GameObject.Find("Player");

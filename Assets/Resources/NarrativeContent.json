@@ -1,0 +1,122 @@
+{
+  "introduction": [
+    {
+      "title": "THE INVASION",
+      "body": "3 years ago.\n\nThey came from another universe, believing themselves to be the superior species. To them, Earth was another planet destined to be claimed and ruled by them. Humans were forced into hiding as our Earth rapidly geographically adapted to their standards."
+    },
+    {
+      "title": "THE TRANSFORMATION",
+      "body": "Technology beyond human understanding was used to mutate our land, but that wasn’t enough. They realized they could turn their technology onto us humans, to transform us into one of them.\n\n1 year ago, William McCoy was taken to be their first experimental subject, though no one knew his name. He became known as The Mutant."
+    },
+    {
+      "title": "THE RESEARCH",
+      "body": "Dr. Lal, a Professor of Biology and Anthropology, has spent the past year, since McCoy’s capture, researching how to undo the transformation. To develop a cure, she requires funding and a blood sample from The Mutant."
+    },
+    {
+      "title": "VOLUNTEER 0018",
+      "body": "Seventeen volunteers have attempted the mission. None have made it back."
+    },
+    {
+      "title": "YOUR MISSION",
+      "body": "Collect the coins necessary to fund the research.\n\nLocate The Mutant and retrieve a blood sample.\n\nReturn to Dr. Lal’s laboratory with the funding and blood sample."
+    }
+  ],
+  "events": [
+    {
+      "id": "level1",
+      "messages": [
+        "Can you hear me? Good. I’ll be talking to you while you’re on this mission, it’s in your best interest to listen.",
+        "Be careful for enemies that you see throughout your journey to <b>The Mutant</b>. Don’t lose <b>the syringe</b> I gave you.",
+        "There are a few <b>checkpoints</b> that previous volunteers have placed.",
+        "When you’re too badly injured, you’ll be teleported there and be rehealed to continue your journey.",
+        "Previous Volunteers discovered that <b>the checkpoints</b> can only help you <b>3 times</b> though. So don’t rely on them too heavily.",
+        "Remember to collect <b>all coins</b> you see while you’re out there. It’s crutial to fund developing <b>the cure</b>.",
+        "Without <b>the coins</b>, I won’t be able to complete my work."
+      ]
+    },
+    {
+      "id": "level2",
+      "messages": [
+        "Good job back there, don’t get tired. There are still <b>2 more sections of land</b> to cover before you reach <b>The Mutant</b>.",
+        "Keep <b>the syringe</b> on you at all times."
+      ]
+    },
+    {
+      "id": "level3",
+      "messages": [
+        "Keep it up, Volunteer 0018. You’re on the homestretch to <b>The Mutant</b>."
+      ]
+    },
+    {
+      "id": "bossArrival",
+      "messages": [
+        "Nice job! You’ve made it to their lair!",
+        "This is the furthest point any volunteer has gone, so there won’t be any more of our checkpoints.",
+        "There may be some technology of their own in there that could help you, though.",
+        "By this point <b>The Mutant</b> is so far gone in its transformation, I doubt it’ll recognize any humans as friendly. Be careful, Volunteer."
+      ]
+    },
+    {
+      "id": "bossFunded",
+      "messages": [
+        "Great job, Volunteer! I always had faith in you!",
+        "Now, collect the blood from <b>The Mutant</b> with <b>the syringe</b>, and come to my laboratory!"
+      ]
+    },
+    {
+      "id": "bossUnfunded",
+      "messages": [
+        "Great job, Volunteer! I always had faith in you!",
+        "Now, collect the blood from <b>The Mutant</b> with <b>the syringe</b>.",
+        "Looks like you didn’t collect enough coins for funding, you’ll have to go back to get those before you come to my laboratory."
+      ]
+    },
+    {
+      "id": "fundingReturn",
+      "messages": [
+        "Looks like the enemies sent reinforcements in the areas you were just at.",
+        "Be careful collecting <b>the coins</b> you left behind. <b>The checkpoints</b> should still work.",
+        "Remember not to rely too much on them though!"
+      ]
+    },
+    {
+      "id": "laboratory",
+      "messages": [
+        "When you get to my laboratory, come to the back. I’ll be there waiting for <b>The Mutant’s blood sample</b>."
+      ]
+    },
+    {
+      "id": "finalConversation",
+      "messages": [
+        "Volunteer 0018! You actually made it back!",
+        "Seventeen volunteers before you, and not one of them returned. I was beginning to lose hope.",
+        "Is that <b>The Mutant’s blood sample</b>? And you managed to collect <b>all the funding</b>?",
+        "Incredible. With this, I can finally begin developing <b>the cure</b>.",
+        "It’ll take time, of course. But for the first time in three years, we might actually have a chance at reclaiming our Earth.",
+        "Thank you, Volunteer. Humanity owes you more than you know."
+      ]
+    }
+  ],
+  "conclusion": [
+    {
+      "title": "THE CURE",
+      "body": "6 months later.\n\nWith the funding and blood sample recovered by Volunteer 0018, Dr. Lal successfully developed a cure capable of reversing the transformation."
+    },
+    {
+      "title": "WILLIAM McCOY",
+      "body": "The first human experimental subject never returned home.\n\nThough William McCoy could not be saved, the research made possible by his blood would give countless others the chance to become human again."
+    },
+    {
+      "title": "THE RESISTANCE",
+      "body": "Word of the cure spread throughout the remaining human settlements. Those who had spent years in hiding began to emerge.\n\nHumanity had not yet reclaimed its Earth, but it was no longer powerless."
+    },
+    {
+      "title": "VOLUNTEER 0018",
+      "body": "Eighteen volunteers attempted the mission.\n\nOne returned.\n\nAnd because of that one, humanity had a future."
+    },
+    {
+      "title": "MISSION COMPLETE",
+      "body": "All research funding recovered.\n\nThe Mutant defeated.\n\nBlood sample delivered.\n\nThe cure developed."
+    }
+  ]
+}
