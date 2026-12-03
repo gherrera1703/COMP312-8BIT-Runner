@@ -291,7 +291,7 @@ public class GameFlow : MonoBehaviour
         Button(page.transform, "RANGER - GUN / 20 DAMAGE", 45, () => ChooseClass(PlayerClass.Ranger, targetLevel));
         Button(page.transform, "FIGHTER - FISTS / 30 DAMAGE", -25, () => ChooseClass(PlayerClass.Fighter, targetLevel));
         Button(page.transform, "SWORDSMAN - SWORD / 30 DAMAGE", -95, () => ChooseClass(PlayerClass.Swordsman, targetLevel));
-        Label(page.transform, "Ranger upgrade: faster shots, longer range, no reload\nFighter upgrade: faster punches, double knockback\nSwordsman upgrade: faster slashes, shockwaves", -205, 22, new Vector2(1000, 115), Color.white);
+        Label(page.transform, "Ranger upgrade: faster shots, longer range, no reload\nFighter upgrade: 60 damage, faster punches, double knockback\nSwordsman upgrade: faster slashes, shockwaves", -205, 22, new Vector2(1000, 115), Color.white);
         Button(page.transform, "MAIN MENU", -270, GoToTitle);
     }
 

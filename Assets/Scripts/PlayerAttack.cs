@@ -18,7 +18,8 @@ public class PlayerAttack : MonoBehaviour
     public int AttackCount { get; private set; }
     public PlayerClass Class { get; private set; }
     private bool HasExtendedPunch => Class == PlayerClass.Fighter && IsUpgraded;
-    public int Damage => (Class == PlayerClass.Ranger ? 20 : 30) * (HasSecretUpgrade ? 3 : 1);
+    public int Damage => (Class == PlayerClass.Ranger ? 20 :
+        Class == PlayerClass.Fighter && IsUpgraded ? 60 : 30) * (HasSecretUpgrade ? 3 : 1);
     public float Cooldown => Class == PlayerClass.Ranger ? (IsUpgraded ? 0.28f : 0.5f) :
         Class == PlayerClass.Fighter ? (IsUpgraded ? 0.27f : 0.45f) : (IsUpgraded ? 0.36f : 0.6f);
     public float Range => Class == PlayerClass.Ranger ? (IsUpgraded ? 12f : 8f) :

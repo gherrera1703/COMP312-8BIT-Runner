@@ -81,7 +81,7 @@ public sealed class BossHealth : EnemyHealth
     public void ResetEncounter()
     {
         if (IsDefeated) return;
-        currentHealth = maxHealth;
+        // Losing a life resets the encounter's position and attacks, while preserving damage dealt.
         presentation.ResetToIdle();
         arenaBoundary.enabled = true;
     }
