@@ -63,7 +63,7 @@ Perfect clears and level unlocks are saved locally with Unity PlayerPrefs. You c
 
 After Sky Siege, enter Stage 4, The Vault. Entering its final room automatically takes you to Shu's mission and The Mutant. Recover the blood sample and all 120 research-funding coins from the three main levels and boss stage to enter Dr. Lal's laboratory. The Vault's 45 coins do not increase the funding requirement. Use Continue Mission on the title screen to resume a saved mission. See [merge notes](docs/MERGE_NOTES.md).
 
-The Mutant hops between three raised platforms and its starting position, pausing to fire aimed shots at the player. Its second-phase hops are faster. The platforms also support the player. Losing a life resets the boss position and attacks while preserving its remaining health and phase; defeating it stops its movement. Platforms throughout the campaign have bright walkable rims and dark outlines for background contrast.
+The Mutant hops between three raised platforms and its starting position, pausing to fire aimed shots at the player. Its second-phase hops are faster. The platforms also support the player. Losing a life resets the boss position and attacks while preserving its remaining health and phase; defeating it stops its movement. Only the three raised boss platforms drip animated green liquid onto the floor as a visual marker; other platforms keep their original artwork. The liquid adds no damage or collision.
 
 ## Survival and game flow
 
