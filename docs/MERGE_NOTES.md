@@ -2,12 +2,14 @@
 
 This branch combines the latest runner at `db2c740` with Shu's editable project supplied in `Archive.zip`. The original `feature/level-development` checkout remains unchanged. The combined project is on `merge/shu-implementations`.
 
+December 2 correction: The Vault is Stage 4. Physically entering its final room automatically records its completion and loads Shu's mission (Stage 5), followed by the laboratory ending (Stage 6). It no longer appears after the boss. The original saved animation references in the combined Vault were empty; references have been repaired in every gameplay scene and verified after reopening each scene. The earlier non-null-sprite check was insufficient because a placeholder is also a sprite.
+
 ## What was kept
 
 - Current wall-friction fix, melee reach/windup/dodge/cover checks, smaller bullet hitboxes, reduced normal Ranger knockback, and stronger upgraded knockback.
 - Ten-round Ranger magazines, five-second reload, unlimited upgraded ammo, red crescent shockwaves, impact art, sound/music, tutorial, and polished title screen.
 - Three lives, start/checkpoint respawns, retained enemy corpses, connected platform supports, and the existing 45-coin secret course.
-- Full-health/three-life versus half-health/one-life/triple-damage preparation choices. A preparation gate now also appears before Shu's boss arena.
+- Full-health/three-life versus half-health/one-life/triple-damage preparation choices remain at Shu's boss arena. The Vault's old preparation doorway now transfers the player into Shu's mission.
 - Shu's directional character animations and hurt/attack poses, damage knockback, scientist introduction/dialogue, boss phases/animations/lighting, blood sample collection, mission saves/continue, and laboratory conclusion.
 
 ## Combined progression
@@ -15,11 +17,11 @@ This branch combines the latest runner at `db2c740` with Shu's editable project 
 | Route | Scene | Requirement |
 | --- | --- | --- |
 | First Steps → High Road → Sky Siege | MainLevel, Level2, Level3 | Complete each main level to advance. |
-| The Mutant | BossLevel | Complete Sky Siege. |
-| The Vault, optional secret course | VaultLevel | Perfect clears of all three main levels, preserving the original all-main-coins unlock. |
+| Stage 4: The Vault | VaultLevel | Perfect clears of all three main levels, preserving the original all-main-coins unlock. Enter its final room to continue. |
+| Stage 5: The Mutant / Shu's mission | BossLevel | Enter the final room at the end of The Vault. |
 | Dr. Lal's laboratory ending | SecretLevel | Complete the boss mission, recover the blood sample, and recover Shu's 120 funding coins across the three main levels and boss stage. |
 
-The original secret scene was preserved as **VaultLevel**; Shu's laboratory keeps its imported **SecretLevel** filename and is level 6 internally. The Vault's 45 optional coins are recorded separately and do not increase story funding. Six gameplay scenes plus TitleScreen are included in the global build scene list. Previously distributed demos do not contain this merge and need rebuilding.
+The original secret scene was preserved as **VaultLevel**; Shu's laboratory keeps its imported **SecretLevel** filename and is level 6 internally. The Vault's 45 coins are recorded separately and do not increase story funding. Six gameplay scenes plus TitleScreen are included in the global build scene list. Previously distributed demos do not contain this merge and need rebuilding.
 
 ## Verification on December 2, 2026
 
@@ -39,6 +41,8 @@ Controlled checks ran through Unity 6000.6.0f1 on Windows. These are targeted Ed
 - Final Console state: zero errors, zero current warnings, no compilation failure. Play Mode was stopped and temporary auto-ticking disabled.
 
 Remaining verification: complete course playthroughs and all-coin reachability with each class, boss difficulty/balance with real input, story pacing, save/continue across application restarts, multiple display sizes, and fresh Windows/Mac standalone builds. The older TEST_RESULTS.md describes its own earlier commit, not certification of this combined branch.
+
+Follow-up verification: 18 fresh scene/class spawns used normal Start initialization, without calling ApplyClass from the test. Every spawn selected its matching animation set and a sprite from Assets/Sprites. All scenes retained three non-null animation references after saving and reopening. Actual trigger contact at the Stage 4 doorway loaded BossLevel with the boss and sample objects present, recorded Vault completion, and kept the boss preparation choice. A save fixture verified old boss/Vault stage-number migration and that it runs only once; the existing saved mission was restored afterward. Console ended with zero errors and no compilation failure. Play Mode and temporary auto-ticking were stopped.
 
 ## Review and rollback
 

@@ -6902,9 +6902,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCharacterAnimation
   animationSets:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 289e8449af194bcdb1354fe15d9452be, type: 2}
+  - {fileID: 11400000, guid: d7e28f1a8a0040d4bb44c480146d78e7, type: 2}
+  - {fileID: 11400000, guid: 5c0b34ae82f243239ed1550b46e44a1b, type: 2}
 --- !u!1 &645644682
 GameObject:
   m_ObjectHideFlags: 0
@@ -19921,7 +19921,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3786733ec5d720d43ba593ffd71da66b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelInfo
-  levelNumber: 5
+  levelNumber: 4
   levelTitle: The Vault
 --- !u!114 &1521355662
 MonoBehaviour:
@@ -21648,7 +21648,7 @@ GameObject:
   - component: {fileID: 1678861673}
   - component: {fileID: 1678861672}
   m_Layer: 0
-  m_Name: Final Chamber Preparation Choice
+  m_Name: Vault Final Room - Mission Entrance
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -21666,6 +21666,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f5a95c33258afc4cbc34d702f7a107b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArenaPreparation
+  leadsToShuMission: 1
 --- !u!61 &1678861673
 BoxCollider2D:
   m_ObjectHideFlags: 0

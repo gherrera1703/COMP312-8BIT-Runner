@@ -10,6 +10,7 @@ public static class MissionInventory
     [Serializable]
     private sealed class Mission
     {
+        public int campaignLayoutVersion;
         public List<string> coins = new();
         public List<string> dialogue = new();
         public List<int> completedLevels = new();
@@ -182,6 +183,14 @@ public static class MissionInventory
         if (!HasSavedMission) return false;
         Mission saved = JsonUtility.FromJson<Mission>(PlayerPrefs.GetString(SaveKey));
         if (saved == null) return false;
+        // The first combined build listed the boss before the Vault. Keep its saves on the same scenes.
+        if (saved.campaignLayoutVersion < 2)
+        {
+            saved.activeLevel = RemapCombinedLevel(saved.activeLevel);
+            for (int i = 0; i < saved.completedLevels.Count; i++)
+                saved.completedLevels[i] = RemapCombinedLevel(saved.completedLevels[i]);
+            saved.campaignLayoutVersion = 2;
+        }
         EnsureCatalog();
         mission = saved;
         collected.Clear();
@@ -206,11 +215,12 @@ public static class MissionInventory
         PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(mission));
         PlayerPrefs.Save();
     }
+    private static int RemapCombinedLevel(int level) => level == 4 ? 5 : level == 5 ? 4 : level;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetSession()
     {
-        mission = new Mission();
+        mission = new Mission { campaignLayoutVersion = 2 };
         collected.Clear();
         catalog = null;
         allCoinIds = null;

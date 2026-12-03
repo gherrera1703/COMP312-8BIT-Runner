@@ -157,7 +157,7 @@ public class GameFlow : MonoBehaviour
             case 1: QueueDialogue(MissionInventory.FundingReturn ? "fundingReturn" : "level1"); break;
             case 2: if (!MissionInventory.FundingReturn) QueueDialogue("level2"); break;
             case 3: if (!MissionInventory.FundingReturn) QueueDialogue("level3"); break;
-            case 4: if (!MissionInventory.BossDefeated) QueueDialogue("bossArrival"); break;
+            case CampaignProgress.BossLevel: if (!MissionInventory.BossDefeated) QueueDialogue("bossArrival"); break;
             case CampaignProgress.LaboratoryLevel: QueueDialogue("laboratory"); break;
         }
     }
@@ -425,6 +425,11 @@ public class GameFlow : MonoBehaviour
     public void CompleteLevel()
     {
         if (HasWon || health == null || health.IsGameOver) return;
+        if (level.levelNumber == CampaignProgress.VaultLevel)
+        {
+            EnterShuMission();
+            return;
+        }
         HasWon = true;
         IsPaused = false;
         MissionInventory.CompleteLevel(level.levelNumber);
@@ -466,10 +471,10 @@ public class GameFlow : MonoBehaviour
             else
                 Button(page.transform, "ENTER THE LABORATORY", 20, () => LoadLevel(destination));
         }
-        else if (level.levelNumber == 3)
-            Button(page.transform, "ENTER BOSS LEVEL", 20, () => LoadLevel(CampaignProgress.BossLevel));
+        else if (level.levelNumber == 3 && CampaignProgress.CanEnter(CampaignProgress.VaultLevel))
+            Button(page.transform, "ENTER THE VAULT", 20, () => LoadLevel(CampaignProgress.VaultLevel));
         else Button(page.transform, "LEVEL SELECT", 20, ShowLevelSelect);
-        if (CampaignProgress.CanEnter(CampaignProgress.VaultLevel) && level.levelNumber != CampaignProgress.VaultLevel)
+        if (CampaignProgress.CanEnter(CampaignProgress.VaultLevel) && level.levelNumber != CampaignProgress.VaultLevel && level.levelNumber != 3)
             Button(page.transform, "ENTER THE VAULT", -60, () => LoadLevel(CampaignProgress.VaultLevel));
         Button(page.transform, "REPLAY LEVEL", -140, RestartLevel);
         Button(page.transform, "MAIN MENU", -220, GoToTitle);
@@ -480,6 +485,16 @@ public class GameFlow : MonoBehaviour
         if (!CampaignProgress.CanEnter(number)) return;
         if (health == null || !ClassSelection.HasSelection) { ShowClassSelection(number); return; }
         Load(CampaignProgress.Scenes[number - 1]);
+    }
+    public void EnterShuMission()
+    {
+        if (loading || HasWon || health == null || health.IsGameOver ||
+            level.levelNumber != CampaignProgress.VaultLevel) return;
+        MissionInventory.CompleteLevel(CampaignProgress.VaultLevel);
+        if (MissionInventory.IsPersistent)
+            CampaignProgress.RecordCompletion(CampaignProgress.VaultLevel, progress.Coins, progress.TotalCoins);
+        HasWon = true;
+        LoadLevel(CampaignProgress.BossLevel);
     }
     public void RestartLevel()
     {

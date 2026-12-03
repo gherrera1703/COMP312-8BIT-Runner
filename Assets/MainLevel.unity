@@ -15461,8 +15461,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCharacterAnimation
   animationSets:
-  - {fileID: 11400000, guid: d7e28f1a8a0040d4bb44c480146d78e7, type: 2}
   - {fileID: 11400000, guid: 289e8449af194bcdb1354fe15d9452be, type: 2}
+  - {fileID: 11400000, guid: d7e28f1a8a0040d4bb44c480146d78e7, type: 2}
   - {fileID: 11400000, guid: 5c0b34ae82f243239ed1550b46e44a1b, type: 2}
 --- !u!1 &1013680478
 GameObject:

@@ -2,14 +2,14 @@ using UnityEngine;
 
 public static class CampaignProgress
 {
-    public const int BossLevel = 4;
-    public const int VaultLevel = 5;
+    public const int VaultLevel = 4;
+    public const int BossLevel = 5;
     public const int LaboratoryLevel = 6;
-    public static readonly string[] Scenes = { "MainLevel", "Level2", "Level3", "BossLevel", "VaultLevel", "SecretLevel" };
-    public static readonly string[] Titles = { "First Steps", "High Road", "Sky Siege", "The Mutant", "The Vault", "The Laboratory" };
+    public static readonly string[] Scenes = { "MainLevel", "Level2", "Level3", "VaultLevel", "BossLevel", "SecretLevel" };
+    public static readonly string[] Titles = { "First Steps", "High Road", "Sky Siege", "The Vault", "The Mutant", "The Laboratory" };
 
     // The old Level4 keys belonged to The Vault and must not count as a boss clear.
-    private static string Key(int level, string kind) => level < BossLevel
+    private static string Key(int level, string kind) => level <= 3
         ? "8BitRunner.Level" + level + "." + kind
         : "8BitRunner.Scene." + Scenes[level - 1] + "." + kind;
 

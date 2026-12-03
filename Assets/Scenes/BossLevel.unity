@@ -344,6 +344,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f5a95c33258afc4cbc34d702f7a107b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArenaPreparation
+  leadsToShuMission: 0
 --- !u!61 &473537177
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1015,8 +1016,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCharacterAnimation
   animationSets:
-  - {fileID: 11400000, guid: d7e28f1a8a0040d4bb44c480146d78e7, type: 2}
   - {fileID: 11400000, guid: 289e8449af194bcdb1354fe15d9452be, type: 2}
+  - {fileID: 11400000, guid: d7e28f1a8a0040d4bb44c480146d78e7, type: 2}
   - {fileID: 11400000, guid: 5c0b34ae82f243239ed1550b46e44a1b, type: 2}
 --- !u!1 &1252051672
 GameObject:
@@ -1398,7 +1399,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3786733ec5d720d43ba593ffd71da66b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelInfo
-  levelNumber: 4
+  levelNumber: 5
   levelTitle: The Mutant
 --- !u!114 &1521355662
 MonoBehaviour:

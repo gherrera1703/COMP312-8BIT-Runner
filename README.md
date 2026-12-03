@@ -53,15 +53,15 @@ All courses have fixed layouts. Later levels add more demanding platforming, ene
 | 1 | First Steps | `Assets/MainLevel.unity` | 28 | 3 |
 | 2 | High Road | `Assets/Scenes/Level2.unity` | 33 | 2 |
 | 3 | Sky Siege | `Assets/Scenes/Level3.unity` | 39 | 2 |
-| 4 | The Mutant | `Assets/Scenes/BossLevel.unity` | 20 | Alien checkpoint |
-| Secret | The Vault | `Assets/Scenes/VaultLevel.unity` | 45 | 2 |
+| 4 | The Vault | `Assets/Scenes/VaultLevel.unity` | 45 | 2 |
+| 5 | The Mutant | `Assets/Scenes/BossLevel.unity` | 20 | Alien checkpoint |
 | Ending | The Laboratory | `Assets/Scenes/SecretLevel.unity` | 0 | Story finale |
 
 Complete main levels in order to unlock the next one. To unlock **The Vault**, collect every coin **and finish** each of the three main levels: 100 main-level coins in total. Collecting only part of a level's coins does not count as a perfect clear.
 
 Perfect clears and level unlocks are saved locally with Unity PlayerPrefs. You can replay completed levels to earn missing perfect clears; a later replay with fewer coins does not erase an earned perfect clear.
 
-Shu's main story continues from Sky Siege to The Mutant. Recover the blood sample and all 120 research-funding coins from the three main levels and boss stage to enter Dr. Lal's laboratory. The Vault remains optional: its 45 coins do not increase the funding requirement. Use Continue Mission on the title screen to resume a saved mission. See [merge notes](docs/MERGE_NOTES.md).
+After Sky Siege, enter Stage 4, The Vault. Entering its final room automatically takes you to Shu's mission and The Mutant. Recover the blood sample and all 120 research-funding coins from the three main levels and boss stage to enter Dr. Lal's laboratory. The Vault's 45 coins do not increase the funding requirement. Use Continue Mission on the title screen to resume a saved mission. See [merge notes](docs/MERGE_NOTES.md).
 
 ## Survival and game flow
 
@@ -111,6 +111,6 @@ Repository: https://github.com/gherrera1703/COMP312-8BIT-Runner
 
 Sound settings are available on the title/pause menus. The level-one tutorial can be skipped or replayed from pause. Upgraded Swordsman shockwaves use red crescent sprites. Upgraded Ranger has stronger knockback than normal Ranger.
 
-The Vault retains its final laboratory chamber. Both that chamber and the boss arena offer preparation: full health/three lives, or half health/one life with Secret Level 3, upgraded abilities and triple damage (Ranger 60, Fighter/Swordsman 90). Shu's boss is implemented in its separate BossLevel scene.
+The Vault's final-room doorway loads Shu's BossLevel mission. Before the boss arena, choose full health/three lives, or half health/one life with Secret Level 3, upgraded abilities and triple damage (Ranger 60, Fighter/Swordsman 90).
 
 For a Windows demo, distribute the complete build directory, including the Data folder, Mono runtime and DLLs. For macOS, preserve the full app bundle and executable permissions. Test the extracted package on the intended device.

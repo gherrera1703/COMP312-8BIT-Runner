@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class ArenaPreparation : MonoBehaviour
 {
+    public bool leadsToShuMission;
     private bool offered;
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -10,6 +11,11 @@ public class ArenaPreparation : MonoBehaviour
         var menu = Object.FindAnyObjectByType<GameFlow>();
         if (menu == null) return;
         offered = true;
+        if (leadsToShuMission)
+        {
+            menu.EnterShuMission();
+            return;
+        }
         menu.ShowArenaPreparation(secret => player.PrepareArena(secret));
     }
 }
