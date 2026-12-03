@@ -7,61 +7,39 @@ public class LevelComplete : MonoBehaviour
     private bool levelFinished = false;
 
     // Runs when something touches the finish flag
-    void OnTriggerEnter2D(Collider2D other)
+    void OnTriggerEnter2D(Collider2D other) => TryFinish(other);
+
+    internal void TryFinish(Collider2D other)
     {
-        // Prevent the level from finishing multiple times
-        if (levelFinished)
+        if (levelFinished || other.gameObject.name != "Player") return;
+        GameObject player = other.gameObject;
+        if (player.GetComponent<PlayerHealth>()?.IsGameOver == true) return;
+
+        var flow = FindAnyObjectByType<GameFlow>();
+        if (flow != null && flow.UsesScientistConclusion)
         {
+            levelFinished = flow.TryStartLaboratoryConversation(transform);
             return;
         }
 
-        // Check if the object touching the flag is the player
-        if (other.gameObject.name == "Player")
-        {
-            var health = other.GetComponent<PlayerHealth>();
-            if (health != null && health.IsGameOver) return;
+        levelFinished = true;
+        FinishLevel(player, flow);
+    }
 
-            // Mark the level as completed
-            levelFinished = true;
+    private void FinishLevel(GameObject player, GameFlow flow)
+    {
+        if (player == null || player.GetComponent<PlayerHealth>()?.IsGameOver == true) return;
+        Debug.Log("LEVEL COMPLETE!");
 
-            // Display a victory message in the Console
-            Debug.Log("LEVEL COMPLETE!");
+        var movement = player.GetComponent<PlayerMovement>();
+        if (movement != null) movement.enabled = false;
+        var attack = player.GetComponent<PlayerAttack>();
+        if (attack != null) attack.enabled = false;
+        var body = player.GetComponent<Rigidbody2D>();
+        if (body != null) body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
 
-            // Stop the player's movement controls
-            PlayerMovement playerMovement =
-                other.GetComponent<PlayerMovement>();
-
-            if (playerMovement != null)
-            {
-                playerMovement.enabled = false;
-            }
-
-            // Stop the player's attack controls
-            PlayerAttack playerAttack =
-                other.GetComponent<PlayerAttack>();
-
-            if (playerAttack != null)
-            {
-                playerAttack.enabled = false;
-            }
-
-            // Stop the player's horizontal movement
-            Rigidbody2D playerRb =
-                other.GetComponent<Rigidbody2D>();
-
-            if (playerRb != null)
-            {
-                playerRb.linearVelocity = new Vector2(
-                    0f,
-                    playerRb.linearVelocity.y
-                );
-            }
-
-            // Stop all enemies when the level is completed
-            StopEnemies();
-            var flow = FindAnyObjectByType<GameFlow>();
-            if (flow != null) flow.CompleteLevel();
-        }
+        StopEnemies();
+        if (flow != null) flow.CompleteLevel();
     }
 
     // Stops enemy movement and attacks

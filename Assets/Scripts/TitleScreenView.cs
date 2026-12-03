@@ -37,7 +37,7 @@ public class TitleScreenView : MonoBehaviour
         var label=Label(image.transform,text,18,0,w-36,h,primary?25:20,primary?Ink:new Color(.88f,.96f,.95f));label.alignment=TextAlignmentOptions.MidlineLeft;
         button.onClick.AddListener(()=>{GameAudio.Play(GameSound.Click);action();});return button;
     }
-    public void Build(TMP_FontAsset titleFont,Sprite scenery,UnityAction play,UnityAction levels,UnityAction controls,UnityAction sound,UnityAction quit)
+    public void Build(TMP_FontAsset titleFont,Sprite scenery,UnityAction play,UnityAction levels,UnityAction controls,UnityAction sound,UnityAction quit, UnityAction continueMission = null)
     {
         font=titleFont;
         foreach(Transform child in transform)Destroy(child.gameObject);
@@ -62,6 +62,7 @@ public class TitleScreenView : MonoBehaviour
         Action(layout,"CONTROLS",72,522,199,49,controls);
         Action(layout,"SOUND",283,522,199,49,sound);
         Action(layout,"QUIT",72,583,410,44,quit);
+        if (continueMission != null) Action(layout,"CONTINUE MISSION",72,640,410,44,continueMission);
         Panel(layout,"Showcase heading shade",612,305,590,52,new Color(.015f,.055f,.07f,.8f));
         Label(layout,"THREE CLASSES. ONE HIDDEN TRUTH.",622,320,610,36,21,Gold);
         Sprite ranger=null,fighter=null,swordsman=null;

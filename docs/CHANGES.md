@@ -20,7 +20,7 @@ This work extended an existing Unity 2D platformer prototype with simple block g
 
 ## Unfinished work
 
-- The final boss and boss fight are intentionally not implemented.
+- The combined branch now includes the boss encounter and laboratory ending from Shu; see [merge notes](MERGE_NOTES.md). Their balance still needs complete playthroughs.
 - Full difficulty/class balancing and complete standalone playthroughs remain necessary.
 - Targeted Editor checks were performed, but there is no committed automated test suite.
 - Shared demos may lag behind source updates and must be rebuilt to include the latest changes.
@@ -28,4 +28,4 @@ This work extended an existing Unity 2D platformer prototype with simple block g
 
 ## Further work considered
 
-A boss encounter, broader device testing, additional balancing, and polish based on tester feedback are possible next steps. These are not completed features.
+Broader device testing, additional balancing, and polish based on tester feedback remain next steps.

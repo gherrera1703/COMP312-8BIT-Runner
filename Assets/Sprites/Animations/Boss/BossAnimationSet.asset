@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 090601923b3049709688ddcb6f25f1da, type: 3}
+  m_Name: BossAnimationSet
+  m_EditorClassIdentifier: Assembly-CSharp::BossAnimationSet
+  idle: {fileID: 628548521, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  dead: {fileID: 1685995620, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  phaseOneAttackFps: 10
+  phaseTwoAttackFps: 20
+  phaseOneHurtFps: 12
+  phaseTwoHurtFps: 12
+  deathFps: 8
+  phaseOneAttack:
+  - {fileID: 1618936048, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: 2102275561, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: -817525947, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: 1660474338, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: -695343472, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: -485576282, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: -622208145, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: -282795545, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: 58861361, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  phaseTwoAttack:
+  - {fileID: -2075448023, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: 1266901917, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: 1361274281, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: -1436958661, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: -55278833, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: 1361274281, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: -1436958661, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: -55278833, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: 1361274281, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: -1436958661, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: -55278833, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: 358199781, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: 473831846, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  phaseOneHurt:
+  - {fileID: -672551548, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: -2142356299, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: -1531869863, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: 915272119, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: 833813784, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: -460543943, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  phaseTwoHurt:
+  - {fileID: 1217392913, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: -831893207, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: 59097284, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: 1436423221, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: 300979090, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: -455139572, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  death:
+  - {fileID: -561938495, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: 1066684036, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: 87724409, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: 1027963670, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: 1145803626, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: 2010523607, guid: 9681ae5233099448b8419d805ddd9146, type: 3}
+  - {fileID: 1685995620, guid: 9681ae5233099448b8419d805ddd9146, type: 3}

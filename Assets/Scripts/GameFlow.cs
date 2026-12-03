@@ -8,8 +8,22 @@ public class GameFlow : MonoBehaviour
 {
     public TMP_FontAsset font;
     public Sprite titleBackdrop;
+    private bool choosingArena;
+    [SerializeField] private ScientistAnimationSet scientistPortrait;
+    [SerializeField, Min(1f)] private float dialogueWordsPerMinute = 165f;
+    [SerializeField, Min(0f)] private float dialogueExtraSeconds = 1.25f;
+    [SerializeField, Min(0.1f)] private float dialogueMinimumSeconds = 3.5f;
+    private NarrativeContent narrative;
+    private ScientistDialogue dialogue;
+    private bool arrivalChecked;
+    private BossHealth boss;
+    private bool bossVictoryChecked;
+    [SerializeField] private bool scientistConclusion;
+    [SerializeField] private string completionHeading;
     public bool IsPaused { get; private set; }
     public bool HasWon { get; private set; }
+    public bool UsesScientistConclusion => scientistConclusion;
+    private bool laboratoryConversation;
     private Canvas canvas;
     private GameObject page;
     private PlayerHealth health;
@@ -17,7 +31,10 @@ public class GameFlow : MonoBehaviour
     private LevelInfo level;
     private bool loading;
     private bool choosingClass;
-    private bool choosingArena;
+    private static bool returningToMenu;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetMenuRoute() => returningToMenu = false;
 
     void Start()
     {
@@ -37,9 +54,33 @@ public class GameFlow : MonoBehaviour
         scaler.matchWidthOrHeight = 0.5f;
         if (FindAnyObjectByType<EventSystem>() == null)
             new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
-        if (health == null) ShowTitle();
+        if (health == null)
+        {
+            bool showIntroduction = !returningToMenu && gameObject.scene.name == "TitleScreen" &&
+                PlayerPrefs.GetInt(NarrativeContent.IntroductionKey, 0) == 0;
+            returningToMenu = false;
+            if (showIntroduction)
+                ShowStory(NarrativeContent.Load().introduction, () =>
+                {
+                    PlayerPrefs.SetInt(NarrativeContent.IntroductionKey, 1);
+                    PlayerPrefs.Save();
+                    ShowTitle();
+                });
+            else ShowTitle();
+        }
         else
         {
+            CreateDialogue();
+            if (level.levelNumber == CampaignProgress.BossLevel)
+            {
+                boss = FindAnyObjectByType<BossHealth>();
+                if (boss != null && MissionInventory.BossDefeated)
+                {
+                    boss.RestoreCorpse();
+                    foreach (var enemy in FindObjectsByType<EnemyHealth>())
+                        if (enemy != boss) enemy.gameObject.SetActive(false);
+                }
+            }
             var gameOver = FindAnyObjectByType<GameOverController>();
             if (gameOver != null)
                 Button(gameOver.panel.transform, "MAIN MENU", -205, GoToTitle);
@@ -50,7 +91,20 @@ public class GameFlow : MonoBehaviour
 
     void Update()
     {
-        if (health == null || health.IsGameOver || HasWon || choosingClass || choosingArena) return;
+        if (health == null) return;
+        if (health.IsGameOver)
+        {
+            dialogue?.Cancel();
+            return;
+        }
+        if (!arrivalChecked && ClassSelection.HasSelection && !choosingClass)
+        {
+            arrivalChecked = true;
+            MissionInventory.EnterLevel(level.levelNumber);
+            QueueArrival();
+        }
+        CheckBossVictory();
+        if (HasWon || choosingClass || choosingArena || laboratoryConversation) return;
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             if (IsPaused) Resume();
@@ -58,9 +112,73 @@ public class GameFlow : MonoBehaviour
         }
     }
 
+    private void CreateDialogue()
+    {
+        if (scientistPortrait == null) return;
+        narrative = NarrativeContent.Load();
+        var panel = new GameObject("Dr. Lal Communication", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+        panel.transform.SetParent(canvas.transform, false);
+        var rect = (RectTransform)panel.transform;
+        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0f);
+        rect.anchoredPosition = new Vector2(0f, 76f);
+        rect.sizeDelta = new Vector2(880f, 116f);
+        var backdrop = panel.GetComponent<UnityEngine.UI.Image>();
+        backdrop.color = new Color(0.02f, 0.04f, 0.08f, 0.96f);
+        backdrop.raycastTarget = false;
+
+        var iconObject = new GameObject("Portrait", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+        iconObject.transform.SetParent(panel.transform, false);
+        var icon = iconObject.GetComponent<UnityEngine.UI.Image>();
+        icon.rectTransform.anchorMin = icon.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+        icon.rectTransform.anchoredPosition = new Vector2(-380f, 0f);
+        icon.rectTransform.sizeDelta = new Vector2(96f, 96f);
+        icon.preserveAspect = true;
+        icon.raycastTarget = false;
+        var speaker = Label(panel.transform, "DR. LAL", 36, 22, new Vector2(730, 28),
+            new Color(0.2f, 0.9f, 0.85f));
+        var body = Label(panel.transform, "", -11, 21, new Vector2(730, 70), Color.white);
+        speaker.rectTransform.anchoredPosition += Vector2.right * 46f;
+        body.rectTransform.anchoredPosition += Vector2.right * 46f;
+        speaker.alignment = TextAlignmentOptions.Left;
+        body.alignment = TextAlignmentOptions.MidlineLeft;
+        body.richText = true;
+        body.enableAutoSizing = true;
+        body.fontSizeMin = 15;
+        body.fontSizeMax = 21;
+        dialogue = gameObject.AddComponent<ScientistDialogue>();
+        dialogue.Initialize(panel, body, icon, scientistPortrait,
+            dialogueWordsPerMinute, dialogueExtraSeconds, dialogueMinimumSeconds);
+    }
+
+    private void QueueArrival()
+    {
+        switch (level.levelNumber)
+        {
+            case 1: QueueDialogue(MissionInventory.FundingReturn ? "fundingReturn" : "level1"); break;
+            case 2: if (!MissionInventory.FundingReturn) QueueDialogue("level2"); break;
+            case 3: if (!MissionInventory.FundingReturn) QueueDialogue("level3"); break;
+            case 4: if (!MissionInventory.BossDefeated) QueueDialogue("bossArrival"); break;
+            case CampaignProgress.LaboratoryLevel: QueueDialogue("laboratory"); break;
+        }
+    }
+
+    private void QueueDialogue(string id)
+    {
+        if (dialogue != null && MissionInventory.TryMarkDialogue(id))
+            dialogue.Enqueue(narrative.Messages(id));
+    }
+
+    private void CheckBossVictory()
+    {
+        if (bossVictoryChecked || boss == null || !boss.DeathFinished || dialogue == null ||
+            MissionInventory.BossVictoryDialogueFinished) return;
+        bossVictoryChecked = true;
+        dialogue.Enqueue(narrative.Messages(MissionInventory.FundingComplete ? "bossFunded" : "bossUnfunded"),
+            MissionInventory.CompleteBossVictoryDialogue);
+    }
+
     void NewPage(string heading, string subtitle = "")
     {
-        if (progress != null) progress.Notify("", 0f);
         if (page != null)
         {
             page.SetActive(false);
@@ -108,15 +226,61 @@ public class GameFlow : MonoBehaviour
         var button = go.GetComponent<UnityEngine.UI.Button>();
         button.targetGraphic = image;
         button.interactable = enabled;
-        button.onClick.AddListener(() => { GameAudio.Play(GameSound.Click);action(); });
+        button.onClick.AddListener(() => { GameAudio.Play(GameSound.Click); action(); });
         Label(go.transform, caption, 0, 24, new Vector2(500, 54), enabled ? new Color(0.02f, 0.05f, 0.09f) : Color.gray);
     }
+
+    private void ShowStory(NarrativePage[] pages, System.Action finished, int index = 0)
+    {
+        NarrativePage story = pages[index];
+        NewPage(story.title);
+        var body = Label(page.transform, story.body, 15, 30, new Vector2(920, 290), Color.white);
+        body.enableAutoSizing = true;
+        body.fontSizeMin = 20;
+        body.fontSizeMax = 30;
+        Label(page.transform, $"{index + 1} / {pages.Length}", -245, 18,
+            new Vector2(180, 32), Color.white);
+        bool last = index == pages.Length - 1;
+        bool advanced = false;
+        Button(page.transform, last ? "MAIN MENU" : "CONTINUE", -175, () =>
+        {
+            if (advanced) return;
+            advanced = true;
+            if (last) finished();
+            else ShowStory(pages, finished, index + 1);
+        });
+    }
+
+#if UNITY_EDITOR
+    [UnityEditor.MenuItem("Tools/8BIT Runner/Reset First-Launch Introduction")]
+    private static void ResetIntroduction()
+    {
+        PlayerPrefs.DeleteKey(NarrativeContent.IntroductionKey);
+        PlayerPrefs.Save();
+    }
+#endif
 
     public void ShowTitle()
     {
         NewPage("", "");
         page.AddComponent<TitleScreenView>().Build(font, titleBackdrop,
-            () => LoadLevel(1), ShowLevelSelect, ShowControls, ShowSound, Quit);
+            () => { MissionInventory.StartNewMission(); LoadLevel(1); },
+            ShowLevelSelect, ShowControls, ShowSound, Quit,
+            MissionInventory.HasSavedMission ? (UnityEngine.Events.UnityAction)ContinueMission : null);
+    }
+
+    private void ContinueMission()
+    {
+        if (!MissionInventory.Restore()) return;
+        if (MissionInventory.IsCompleted)
+        {
+            ShowStory(NarrativeContent.Load().conclusion, ShowTitle);
+            return;
+        }
+        int destination = MissionInventory.ActiveLevel;
+        if (!CampaignProgress.CanEnter(destination)) destination = 1;
+        if (ClassSelection.HasSelection) Load(CampaignProgress.Scenes[destination - 1]);
+        else ShowClassSelection(destination);
     }
 
     public void ShowClassSelection(int targetLevel)
@@ -127,62 +291,46 @@ public class GameFlow : MonoBehaviour
         Button(page.transform, "RANGER - GUN / 20 DAMAGE", 45, () => ChooseClass(PlayerClass.Ranger, targetLevel));
         Button(page.transform, "FIGHTER - FISTS / 30 DAMAGE", -25, () => ChooseClass(PlayerClass.Fighter, targetLevel));
         Button(page.transform, "SWORDSMAN - SWORD / 30 DAMAGE", -95, () => ChooseClass(PlayerClass.Swordsman, targetLevel));
-        Label(page.transform, "Ranger upgrade: faster shots, longer range, stronger knockback, no reload\nFighter upgrade: faster punches, double knockback\nSwordsman upgrade: faster slashes, red crescent shockwaves", -205, 22, new Vector2(1000, 115), Color.white);
+        Label(page.transform, "Ranger upgrade: faster shots, longer range, no reload\nFighter upgrade: faster punches, double knockback\nSwordsman upgrade: faster slashes, shockwaves", -205, 22, new Vector2(1000, 115), Color.white);
         Button(page.transform, "MAIN MENU", -270, GoToTitle);
-    }
-
-    public void ShowArenaPreparation(System.Action<bool> choose)
-    {
-        if (choosingArena || health == null || health.IsGameOver) return;
-        choosingArena = true;
-        Time.timeScale = 0f;
-        if (progress != null) progress.Notify("", 0f);
-        NewPage("BEFORE YOU ENTER", "Choose your preparation for the final chamber.");
-        var safe = "RESTORE: FULL HEALTH / 3 LIVES";
-        var risky = "SECRET LEVEL 3: HALF HEALTH / 1 LIFE";
-        Button(page.transform, safe, 35, () => FinishArenaPreparation(false, choose));
-        Button(page.transform, risky, -55, () => FinishArenaPreparation(true, choose));
-        Label(page.transform, "Restore keeps your current class abilities.\nSecret Level 3 grants upgraded abilities and TRIPLE DAMAGE.\nYour choice lasts for this level. Restarting lets you choose again.",
-            -180, 22, new Vector2(1100, 130), new Color(0.9f, 0.92f, 1f));
-    }
-
-    private void FinishArenaPreparation(bool secret, System.Action<bool> choose)
-    {
-        if (!choosingArena) return;
-        choosingArena = false;
-        if (page != null) { page.SetActive(false); Destroy(page); }
-        choose(secret);
-        Time.timeScale = 1f;
     }
 
     void ChooseClass(PlayerClass choice, int targetLevel)
     {
         ClassSelection.Choose(choice);
-        Load(CampaignProgress.Scenes[targetLevel - 1]);
+        MissionInventory.SelectClass(choice);
+        bool selectingInLevel = health != null && level != null && targetLevel == level.levelNumber;
+        if (selectingInLevel)
+            Load(gameObject.scene.name);
+        else if (CampaignProgress.CanEnter(targetLevel))
+            Load(CampaignProgress.Scenes[targetLevel - 1]);
     }
 
     public void ShowLevelSelect()
     {
+        if (health == null) MissionInventory.Restore();
         string coins = "Perfect clears: " + (CampaignProgress.IsPerfect(1) ? "1 " : "- ") +
             (CampaignProgress.IsPerfect(2) ? "2 " : "- ") + (CampaignProgress.IsPerfect(3) ? "3" : "-");
-        NewPage("CHOOSE A LEVEL", coins + "\nCollect every coin AND finish each main level to unlock The Vault.");
-        for (int i = 1; i <= 4; i++)
+        NewPage("CHOOSE A LEVEL", coins + "\nFinish the main levels to reach the boss. All main-level coins unlock The Vault.");
+        for (int i = 1; i <= CampaignProgress.Scenes.Length; i++)
         {
             int chosen = i;
-            bool unlocked = CampaignProgress.IsUnlocked(i);
-            string caption = (i == 4 ? "SECRET: " : "LEVEL " + i + ": ") + CampaignProgress.Titles[i - 1];
-            if (!unlocked) caption += "  [LOCKED]";
-            else if (CampaignProgress.IsPerfect(i)) caption += "  [ALL COINS]";
-            Button(page.transform, caption, 35 - (i - 1) * 70, () => LoadLevel(chosen), unlocked);
+            bool unlocked = CampaignProgress.CanEnter(i);
+            string caption = "LEVEL " + i + ": " + CampaignProgress.Titles[i - 1];
+            if (!unlocked)
+                caption += i == CampaignProgress.LaboratoryLevel && CampaignProgress.IsUnlocked(i)
+                    ? "  [FUNDING AND SAMPLE REQUIRED]" : "  [LOCKED]";
+            else if (i < CampaignProgress.LaboratoryLevel && CampaignProgress.IsPerfect(i)) caption += "  [ALL COINS]";
+            Button(page.transform, caption, 95 - (i - 1) * 55, () => LoadLevel(chosen), unlocked);
         }
-        Button(page.transform, "MAIN MENU", -260, GoToTitle);
+        Button(page.transform, "MAIN MENU", -265, GoToTitle);
     }
 
     public void ShowControls()
     {
         NewPage("HOW TO PLAY");
         Label(page.transform,
-            "A / D or arrows: move     SPACE: jump     J: class attack\nESC: pause     R: try again after Game Over\n\nCyan flags save checkpoints. Each death costs one life.\nHalf the coins = one class upgrade per level.\nUpgrades survive death; a new level or restart resets them.\n\nCollect every coin and finish all three main levels\nto unlock the secret level. Perfect clears are saved.",
+            "A / D or arrows: move     SPACE: jump     J: class attack\nE: collect blood sample     ESC: pause     R: try again after Game Over\n\nCyan flags save checkpoints. Each death costs one life.\nHalf the coins = one class upgrade per level.\nCollected coins and earned level upgrades survive retries.\n\nFinish the main levels to reach the boss. All main-level coins unlock The Vault. Perfect clears are saved.",
             10, 25, new Vector2(1080, 310), Color.white);
         Button(page.transform, "BACK", -220, health == null ? (UnityEngine.Events.UnityAction)ShowTitle : ShowPause);
     }
@@ -207,6 +355,158 @@ public class GameFlow : MonoBehaviour
         Time.timeScale = 1f;
         if (page != null) { page.SetActive(false); Destroy(page); }
     }
+
+    public bool TryStartLaboratoryConversation(Transform scientist)
+    {
+        if (!scientistConclusion || laboratoryConversation || HasWon || dialogue == null) return false;
+        if (!CampaignProgress.CanEnter(CampaignProgress.LaboratoryLevel))
+        {
+            progress.Notify("Recover all research funding and the blood sample first.");
+            return false;
+        }
+
+        laboratoryConversation = true;
+        var follow = FindAnyObjectByType<CameraFollow>();
+        if (follow != null)
+        {
+            Vector3 position = follow.transform.position;
+            position.x = (scientist.position.x + health.transform.position.x) * 0.5f;
+            follow.LockAt(position);
+        }
+
+        AddConversationBoundary(scientist.position + Vector3.left * 4.1f);
+        AddConversationBoundary(scientist.position + Vector3.right * 1.0f);
+        var standing = scientist.GetComponentInChildren<ScientistAnimation>();
+        dialogue.Enqueue(narrative.Messages("finalConversation"), () =>
+        {
+            if (standing != null) standing.SetTalking(false);
+            HasWon = true;
+            MissionInventory.CompleteLevel(level.levelNumber);
+            MissionInventory.CompleteMission();
+            if (MissionInventory.IsPersistent)
+                CampaignProgress.RecordCompletion(level.levelNumber, 0, 0);
+            StartCoroutine(FadeToConclusion());
+        }, () =>
+        {
+            if (standing != null) standing.SetTalking(true);
+        });
+        return true;
+    }
+
+    private static void AddConversationBoundary(Vector3 position)
+    {
+        var boundary = new GameObject("Conversation Boundary", typeof(BoxCollider2D));
+        boundary.layer = LayerMask.NameToLayer("Ignore Raycast");
+        boundary.transform.position = position;
+        boundary.GetComponent<BoxCollider2D>().size = new Vector2(0.3f, 24f);
+    }
+
+    private System.Collections.IEnumerator FadeToConclusion()
+    {
+        var cover = new GameObject("Conclusion Fade", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+        cover.transform.SetParent(canvas.transform, false);
+        var rect = (RectTransform)cover.transform;
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+        var image = cover.GetComponent<UnityEngine.UI.Image>();
+        const float fadeDuration = 1.2f;
+        for (float elapsed = 0f; elapsed < fadeDuration; elapsed += Time.unscaledDeltaTime)
+        {
+            image.color = new Color(0f, 0f, 0f, elapsed / fadeDuration);
+            yield return null;
+        }
+        image.color = Color.black;
+        Time.timeScale = 0f;
+        ShowStory(narrative.conclusion, GoToTitle);
+        Destroy(cover);
+    }
+
+    public void CompleteLevel()
+    {
+        if (HasWon || health == null || health.IsGameOver) return;
+        HasWon = true;
+        IsPaused = false;
+        MissionInventory.CompleteLevel(level.levelNumber);
+        if (MissionInventory.IsPersistent)
+            CampaignProgress.RecordCompletion(level.levelNumber, progress.Coins, progress.TotalCoins);
+        ShowVictoryScreen();
+    }
+
+    void ShowVictoryScreen()
+    {
+        GameAudio.Play(GameSound.Victory);
+        Time.timeScale = 0f;
+        string heading = !string.IsNullOrEmpty(completionHeading) ? completionHeading :
+            scientistConclusion ? "THE LABORATORY COMPLETE!" : "LEVEL " + level.levelNumber + " COMPLETE!";
+        string result = scientistConclusion ? "You reached the scientist and completed the final level." :
+            "Coins " + progress.Coins + "/" + progress.TotalCoins + "     Lives remaining " + health.LivesRemaining;
+        if (!scientistConclusion && progress.TotalCoins > 0)
+            result += progress.Coins >= progress.TotalCoins ? "\nPerfect clear saved!" : "\nReplay to find the missing coins.";
+        bool afterBoss = level.levelNumber == CampaignProgress.BossLevel;
+        bool afterReturn = level.levelNumber == 3 && MissionInventory.FundingReturn;
+        if ((afterBoss || afterReturn) && !MissionInventory.FundingComplete)
+            result += $"\nResearch funding incomplete. Coins remaining: {MissionInventory.RemainingFunding}.";
+        NewPage(heading, result);
+        if (level.levelNumber < 3)
+            Button(page.transform, "NEXT LEVEL", 20, () => LoadLevel(level.levelNumber + 1));
+        else if (afterBoss || afterReturn)
+        {
+            int destination = afterBoss
+                ? (CampaignProgress.CanEnter(CampaignProgress.LaboratoryLevel) ? CampaignProgress.LaboratoryLevel : 1)
+                : CampaignProgress.FundingDestination();
+            if (destination == 1)
+                Button(page.transform, "RETURN FOR FUNDING", 20, () =>
+                {
+                    MissionInventory.BeginFundingReturn();
+                    LoadLevel(1);
+                });
+            else if (destination == CampaignProgress.BossLevel)
+                Button(page.transform, "REVISIT BOSS LEVEL", 20, () => LoadLevel(destination));
+            else
+                Button(page.transform, "ENTER THE LABORATORY", 20, () => LoadLevel(destination));
+        }
+        else if (level.levelNumber == 3)
+            Button(page.transform, "ENTER BOSS LEVEL", 20, () => LoadLevel(CampaignProgress.BossLevel));
+        else Button(page.transform, "LEVEL SELECT", 20, ShowLevelSelect);
+        if (CampaignProgress.CanEnter(CampaignProgress.VaultLevel) && level.levelNumber != CampaignProgress.VaultLevel)
+            Button(page.transform, "ENTER THE VAULT", -60, () => LoadLevel(CampaignProgress.VaultLevel));
+        Button(page.transform, "REPLAY LEVEL", -140, RestartLevel);
+        Button(page.transform, "MAIN MENU", -220, GoToTitle);
+    }
+
+    public void LoadLevel(int number)
+    {
+        if (!CampaignProgress.CanEnter(number)) return;
+        if (health == null || !ClassSelection.HasSelection) { ShowClassSelection(number); return; }
+        Load(CampaignProgress.Scenes[number - 1]);
+    }
+    public void RestartLevel()
+    {
+        Load(gameObject.scene.name);
+    }
+    public void GoToTitle()
+    {
+        if (loading) return;
+        returningToMenu = true;
+        Load("TitleScreen");
+    }
+    void Load(string scene)
+    {
+        if (loading) return;
+        loading = true;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(scene);
+    }
+    void Quit()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+    void OnDestroy() { Time.timeScale = 1f; }
 
     public void ShowSound()
     {
@@ -234,57 +534,27 @@ public class GameFlow : MonoBehaviour
         slider.minValue = 0;slider.maxValue = 1;slider.SetValueWithoutNotify(value);slider.onValueChanged.AddListener(changed);
     }
 
-    public void CompleteLevel()
+    public void ShowArenaPreparation(System.Action<bool> choose)
     {
-        if (HasWon || health == null || health.IsGameOver) return;
-        HasWon = true;
-        GameAudio.Play(GameSound.Victory);
-        IsPaused = false;
-        CampaignProgress.RecordCompletion(level.levelNumber, progress.Coins, progress.TotalCoins);
-        ShowVictoryScreen();
-    }
-
-    void ShowVictoryScreen()
-    {
+        if (choosingArena || health == null || health.IsGameOver) return;
+        choosingArena = true;
         Time.timeScale = 0f;
-        string heading = level.levelNumber == 4 ? "THE VAULT COMPLETE!" : "LEVEL " + level.levelNumber + " COMPLETE!";
-        string result = "Coins " + progress.Coins + "/" + progress.TotalCoins + "     Lives remaining " + health.LivesRemaining;
-        result += progress.Coins >= progress.TotalCoins ? "\nPerfect clear saved!" : "\nReplay to find the missing coins.";
-        if (level.levelNumber == 3)
-            result += CampaignProgress.SecretUnlocked ? "\nTHE VAULT IS UNLOCKED!" : "\nThe Vault needs all coins from Levels 1, 2 and 3.";
-        NewPage(heading, result);
-        if (level.levelNumber < 3)
-            Button(page.transform, "NEXT LEVEL", 20, () => LoadLevel(level.levelNumber + 1));
-        else if (level.levelNumber == 3 && CampaignProgress.SecretUnlocked)
-            Button(page.transform, "ENTER THE VAULT", 20, () => LoadLevel(4));
-        else Button(page.transform, "LEVEL SELECT", 20, ShowLevelSelect);
-        Button(page.transform, "REPLAY LEVEL", -60, RestartLevel);
-        Button(page.transform, "MAIN MENU", -140, GoToTitle);
+        if (progress != null) progress.Notify("", 0f);
+        NewPage("BEFORE YOU ENTER", "Choose your preparation for the final chamber.");
+        var safe = "RESTORE: FULL HEALTH / 3 LIVES";
+        var risky = "SECRET LEVEL 3: HALF HEALTH / 1 LIFE";
+        Button(page.transform, safe, 35, () => FinishArenaPreparation(false, choose));
+        Button(page.transform, risky, -55, () => FinishArenaPreparation(true, choose));
+        Label(page.transform, "Restore keeps your current class abilities.\nSecret Level 3 grants upgraded abilities and TRIPLE DAMAGE.\nYour choice lasts for this level. Restarting lets you choose again.",
+            -180, 22, new Vector2(1100, 130), new Color(0.9f, 0.92f, 1f));
     }
 
-    public void LoadLevel(int number)
+    private void FinishArenaPreparation(bool secret, System.Action<bool> choose)
     {
-        if (number < 1 || number > 4 || !CampaignProgress.IsUnlocked(number)) return;
-        if (health == null || !ClassSelection.HasSelection) { ShowClassSelection(number); return; }
-        Load(CampaignProgress.Scenes[number - 1]);
-    }
-    public void RestartLevel() { Load(SceneManager.GetActiveScene().name); }
-    public void GoToTitle() { Load("TitleScreen"); }
-    void Load(string scene)
-    {
-        if (loading) return;
-        loading = true;
+        if (!choosingArena) return;
+        choosingArena = false;
+        if (page != null) { page.SetActive(false); Destroy(page); }
+        choose(secret);
         Time.timeScale = 1f;
-        SceneManager.LoadScene(scene);
     }
-    void Quit()
-    {
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
-        Application.Quit();
-#endif
-    }
-    void OnDestroy() { Time.timeScale = 1f; }
 }
-

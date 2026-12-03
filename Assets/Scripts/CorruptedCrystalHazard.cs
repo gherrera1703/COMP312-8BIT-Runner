@@ -3,6 +3,7 @@ using UnityEngine;
 // Decoration for the existing contact-damage trigger; PlayerHealth still owns damage.
 public class CorruptedCrystalHazard : MonoBehaviour
 {
+    [SerializeField] private SpriteRenderer crystalArtwork;
     public Sprite sparkSprite;
     public Color glowColor = new Color(1f, 0.12f, 0.75f);
     public Color sparkColor = new Color(1f, 0.38f, 0.9f);
@@ -14,23 +15,25 @@ public class CorruptedCrystalHazard : MonoBehaviour
 
     void Awake()
     {
-        crystal = GetComponent<SpriteRenderer>();
+        crystal = crystalArtwork != null ? crystalArtwork : GetComponent<SpriteRenderer>();
         phase = transform.position.x * 0.37f;
         var halo = new GameObject("Crystal Glow");
-        halo.transform.SetParent(transform, false);
+        halo.transform.SetParent(crystal.transform, false);
         glow = halo.AddComponent<SpriteRenderer>();
         glow.sprite = crystal.sprite;
+        glow.sharedMaterial = crystal.sharedMaterial;
         glow.sortingLayerID = crystal.sortingLayerID;
         glow.sortingOrder = crystal.sortingOrder - 1;
         if (sparkSprite == null) return;
         for (int i = 0; i < sparks.Length; i++)
         {
             var spark = new GameObject("Magic Spark " + (i + 1));
-            spark.transform.SetParent(transform, false);
+            spark.transform.SetParent(crystal.transform, false);
             spark.transform.localRotation = Quaternion.Euler(0f, 0f, 45f);
             spark.transform.localScale = Vector3.one * 0.035f;
             sparks[i] = spark.AddComponent<SpriteRenderer>();
             sparks[i].sprite = sparkSprite;
+            sparks[i].sharedMaterial = crystal.sharedMaterial;
             sparks[i].sortingLayerID = crystal.sortingLayerID;
             sparks[i].sortingOrder = crystal.sortingOrder + 1;
         }

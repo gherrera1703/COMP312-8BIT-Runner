@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0334e430bc24d9a8e9fea757b25c752, type: 3}
+  m_Name: ScientistAnimationSet
+  m_EditorClassIdentifier: Assembly-CSharp::ScientistAnimationSet
+  standingIdle: {fileID: -87886354738734778, guid: 5eae3a881e5de478186f0ff12d36d131, type: 3}
+  standingFramesPerSecond: 6
+  portraitFramesPerSecond: 6
+  standingTalk:
+  - {fileID: -87886354738734778, guid: 5eae3a881e5de478186f0ff12d36d131, type: 3}
+  - {fileID: -1094405156308067481, guid: 5eae3a881e5de478186f0ff12d36d131, type: 3}
+  - {fileID: 3257326727570652457, guid: 5eae3a881e5de478186f0ff12d36d131, type: 3}
+  - {fileID: -1855857612861829245, guid: 5eae3a881e5de478186f0ff12d36d131, type: 3}
+  - {fileID: 4315866663196788221, guid: 5eae3a881e5de478186f0ff12d36d131, type: 3}
+  - {fileID: 9131713831361533823, guid: 5eae3a881e5de478186f0ff12d36d131, type: 3}
+  - {fileID: -2490392705650015242, guid: 5eae3a881e5de478186f0ff12d36d131, type: 3}
+  portraitTalk:
+  - {fileID: 5396688361019040068, guid: 5eae3a881e5de478186f0ff12d36d131, type: 3}
+  - {fileID: 3748190830053939376, guid: 5eae3a881e5de478186f0ff12d36d131, type: 3}
+  - {fileID: 2007200161631114789, guid: 5eae3a881e5de478186f0ff12d36d131, type: 3}
+  - {fileID: 2615080852607222508, guid: 5eae3a881e5de478186f0ff12d36d131, type: 3}
+  - {fileID: 7347562209376430920, guid: 5eae3a881e5de478186f0ff12d36d131, type: 3}
+  - {fileID: 2817901048095028507, guid: 5eae3a881e5de478186f0ff12d36d131, type: 3}

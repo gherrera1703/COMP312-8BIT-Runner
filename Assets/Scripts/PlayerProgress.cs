@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[DefaultExecutionOrder(50)]
 public class PlayerProgress : MonoBehaviour
 {
     public int Coins { get; private set; }
@@ -10,12 +11,20 @@ public class PlayerProgress : MonoBehaviour
 
     void Start()
     {
-        TotalCoins = FindObjectsByType<CoinPickup>().Length;
+        string scene = gameObject.scene.name;
+        TotalCoins = MissionInventory.TotalCoins(scene);
+        Coins = MissionInventory.CollectedCoins(scene);
+        ApplyEarnedUpgrade();
     }
 
     public void AddCoin()
     {
         Coins++;
+        ApplyEarnedUpgrade();
+    }
+
+    private void ApplyEarnedUpgrade()
+    {
         if (TotalCoins > 0 && Coins >= UpgradeThreshold)
             GetComponent<PlayerAttack>()?.Upgrade();
     }
