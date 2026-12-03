@@ -57,11 +57,13 @@ All courses have fixed layouts. Later levels add more demanding platforming, ene
 | 5 | The Mutant | `Assets/Scenes/BossLevel.unity` | 20 | Alien checkpoint |
 | Ending | The Laboratory | `Assets/Scenes/SecretLevel.unity` | 0 | Story finale |
 
-Complete main levels in order to unlock the next one. To unlock **The Vault**, collect every coin **and finish** each of the three main levels: 100 main-level coins in total. Collecting only part of a level's coins does not count as a perfect clear.
+Complete main levels in order to unlock the next one. To unlock **The Vault**, collect every coin **and finish** each of the three main levels in the current mission: 100 main-level coins in total. Previous missions' perfect clears do not bypass this requirement. Coins from The Vault or Shu's mission do not substitute for missing Stage 1–3 coins.
 
 Perfect clears and level unlocks are saved locally with Unity PlayerPrefs. You can replay completed levels to earn missing perfect clears; a later replay with fewer coins does not erase an earned perfect clear.
 
 After Sky Siege, enter Stage 4, The Vault. Entering its final room automatically takes you to Shu's mission and The Mutant. Recover the blood sample and all 120 research-funding coins from the three main levels and boss stage to enter Dr. Lal's laboratory. The Vault's 45 coins do not increase the funding requirement. Use Continue Mission on the title screen to resume a saved mission. See [merge notes](docs/MERGE_NOTES.md).
+
+The Mutant hops between three raised platforms and its starting position, pausing to fire aimed shots at the player. Its second-phase hops are faster. The platforms also support the player. Losing a life resets the boss position and health; defeating it stops its movement.
 
 ## Survival and game flow
 

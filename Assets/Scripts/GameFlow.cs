@@ -311,7 +311,7 @@ public class GameFlow : MonoBehaviour
         if (health == null) MissionInventory.Restore();
         string coins = "Perfect clears: " + (CampaignProgress.IsPerfect(1) ? "1 " : "- ") +
             (CampaignProgress.IsPerfect(2) ? "2 " : "- ") + (CampaignProgress.IsPerfect(3) ? "3" : "-");
-        NewPage("CHOOSE A LEVEL", coins + "\nFinish the main levels to reach the boss. All main-level coins unlock The Vault.");
+        NewPage("CHOOSE A LEVEL", coins + "\nThe Vault requires all 100 Stage 1-3 coins and clears in this mission.");
         for (int i = 1; i <= CampaignProgress.Scenes.Length; i++)
         {
             int chosen = i;

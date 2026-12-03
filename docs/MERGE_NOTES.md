@@ -46,4 +46,8 @@ Follow-up verification: 18 fresh scene/class spawns used normal Start initializa
 
 ## Review and rollback
 
+Boss/coin update, December 2: The boss now uses a kinematic Rigidbody2D to hop between its floor position and three raised platforms, with a shooting pause between hops. Shots aim at the player's locked position from either side and different heights. Phase two shortens hop duration by 20%. The health bar and blood sample follow the boss; player respawn resets movement and boss health; defeat stops movement. Controlled runtime checks observed all four landing points, airborne motion, projectiles aimed downward, a following sample, and no movement after death. An isolated reset check measured approximately 1.23-second normal hops versus 0.91-second phase-two hops at the sampled frame boundaries and confirmed restored boss health/position after a player death. Full fight balancing still needs human playthroughs.
+
+The Vault unlock now checks every coin and all three clears in the active mission. A controlled test with saved historical perfect clears remained locked with zero current-mission coins, stayed locked with 99 Stage 1–3 coins even after collecting other scenes' coins, and unlocked after the 100th main-level coin. Temporary save-key changes were restored. This supersedes the earlier historical-perfect-clear unlock description.
+
 Open the separate **RunnerMerge** project in Unity and use `Assets/Scenes/TitleScreen.unity`. The original project and its GitHub branch remain the fallback. Review this combined branch before merging it into the usual development branch or distributing a rebuilt demo.

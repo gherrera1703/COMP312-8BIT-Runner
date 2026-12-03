@@ -15,7 +15,20 @@ public static class CampaignProgress
 
     public static bool IsComplete(int level) => PlayerPrefs.GetInt(Key(level, "Complete"), 0) == 1;
     public static bool IsPerfect(int level) => PlayerPrefs.GetInt(Key(level, "Perfect"), 0) == 1;
-    public static bool SecretUnlocked => IsPerfect(1) && IsPerfect(2) && IsPerfect(3);
+    public static bool SecretUnlocked
+    {
+        get
+        {
+            for (int level = 1; level <= 3; level++)
+            {
+                string scene = Scenes[level - 1];
+                int total = MissionInventory.TotalCoins(scene);
+                if (!MissionInventory.HasCompletedLevel(level) || total <= 0 ||
+                    MissionInventory.CollectedCoins(scene) < total) return false;
+            }
+            return true;
+        }
+    }
     public static bool IsUnlocked(int level) => level == VaultLevel ? SecretUnlocked : level == LaboratoryLevel ? (IsComplete(BossLevel) || MissionInventory.HasCompletedLevel(BossLevel)) : level == 1 ||
         (level > 1 && level <= Scenes.Length &&
             (IsComplete(level - 1) || MissionInventory.HasCompletedLevel(level - 1)));

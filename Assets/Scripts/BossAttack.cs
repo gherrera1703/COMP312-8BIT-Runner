@@ -23,13 +23,19 @@ public sealed class BossAttack : MonoBehaviour
     private Material fireballMaterial;
     private float nextAttackAt;
     private Vector2 shotDirection;
+    private bool aimingRight;
     private float nextFollowUpAimAt = float.PositiveInfinity;
     private bool started;
+    private BossPlatformMovement movement;
+    public bool EncounterActive => enabled && player != null && !player.IsGameOver &&
+        !health.IsDefeated && Time.timeScale > 0f && ClassSelection.HasSelection &&
+        player.transform.position.x >= arenaEntranceX;
 
     void Awake()
     {
         health = GetComponent<BossHealth>();
         presentation = GetComponent<BossAnimation>();
+        movement = GetComponent<BossPlatformMovement>();
         fireballMaterial = GetComponent<SpriteRenderer>().sharedMaterial;
     }
 
@@ -60,7 +66,8 @@ public sealed class BossAttack : MonoBehaviour
             nextFollowUpAimAt = float.PositiveInfinity;
         }
 
-        if (player.transform.position.x < arenaEntranceX || presentation.IsAttacking) return;
+        if (player.transform.position.x < arenaEntranceX || presentation.IsAttacking ||
+            (movement != null && movement.IsHopping)) return;
 
         if (!started)
         {
@@ -112,12 +119,14 @@ public sealed class BossAttack : MonoBehaviour
 
     private void LockAim(Vector2 muzzle)
     {
+        aimingRight = player.transform.position.x > transform.position.x;
+        muzzle.x = Mathf.Abs(muzzle.x) * (aimingRight ? 1f : -1f);
+        GetComponent<SpriteRenderer>().flipX = aimingRight;
         Vector2 origin = (Vector2)transform.position + muzzle;
         Vector2 target = player.transform.position;
-        // Aim once like the ranged guards, but keep repeated shots low enough to jump over.
-        target.y = Mathf.Clamp(target.y, origin.y - 0.12f, origin.y + 0.12f);
-        target.x = Mathf.Min(target.x, origin.x - 0.25f);
+        // Lock onto the player's position for this shot, including from raised platforms.
         shotDirection = (target - origin).normalized;
+        if (shotDirection == Vector2.zero) shotDirection = Vector2.left;
     }
 
     private void SpawnFireball(Vector2 offset)
@@ -125,11 +134,12 @@ public sealed class BossAttack : MonoBehaviour
         if (!enabled || health.IsDefeated || player.IsGameOver) return;
         fireballs.RemoveAll(shot => shot == null);
         var fireball = new GameObject("Boss Fireball");
+        offset.x = Mathf.Abs(offset.x) * (aimingRight ? 1f : -1f);
         fireball.transform.position = transform.position + (Vector3)offset;
         AddFireballPart(fireball.transform, "Flame", 0.28f, new Color(1f, 0.24f, 0.04f), 10);
         AddFireballPart(fireball.transform, "Core", 0.14f, new Color(1f, 0.9f, 0.48f), 11);
         fireballs.Add(fireball);
-        float lifetime = Mathf.Max(0.1f, (fireball.transform.position.x - arenaEntranceX) / fireballSpeed);
+        float lifetime = 5f;
         fireball.AddComponent<EnemyProjectile>().Initialize(shotDirection, fireballSpeed, fireballDamage, lifetime);
     }
 
@@ -151,6 +161,7 @@ public sealed class BossAttack : MonoBehaviour
         ClearAttack();
         started = false;
         health.ResetEncounter();
+        movement?.ResetEncounter();
     }
 
     public void StopEncounter()
