@@ -61,8 +61,12 @@ public class TitleScreenView : MonoBehaviour
         Action(layout,"LEVEL SELECT",72,461,410,49,levels);
         Action(layout,"CONTROLS",72,522,199,49,controls);
         Action(layout,"SOUND",283,522,199,49,sound);
-        Action(layout,"QUIT",72,583,410,44,quit);
-        if (continueMission != null) Action(layout,"CONTINUE MISSION",72,640,410,44,continueMission);
+        if (continueMission != null)
+        {
+            Action(layout,"CONTINUE MISSION",72,583,280,44,continueMission);
+            Action(layout,"QUIT",364,583,118,44,quit);
+        }
+        else Action(layout,"QUIT",72,583,410,44,quit);
         Panel(layout,"Showcase heading shade",612,305,590,52,new Color(.015f,.055f,.07f,.8f));
         Label(layout,"THREE CLASSES. ONE HIDDEN TRUTH.",622,320,610,36,21,Gold);
         Sprite ranger=null,fighter=null,swordsman=null;
