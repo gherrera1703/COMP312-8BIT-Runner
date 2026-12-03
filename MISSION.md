@@ -1,7 +1,9 @@
 # Mission statement
 
-8-Bit Runner is a replayable 2D platform action game about exploring a ruined world reclaimed by nature and magic. Players choose Ranger, Fighter, or Swordsman, cross increasingly difficult courses, collect coins, and uncover a hidden dungeon laboratory.
+8-Bit Runner is a replayable 2D platform action game about exploring a ruined Earth transformed by an invasive species from another universe. Players choose Ranger, Fighter, or Swordsman and assume the role of Volunteer 0018, recruited by Dr. Lal, a Professor of Biology and Anthropology, to help develop a cure for the transformation of humans.
 
-Our goal is to welcome beginners while rewarding practice and exploration. Readable hazards, fair hitboxes, checkpoints, a tutorial, and clear feedback help players understand mistakes and try again.
+Players cross increasingly difficult courses, collect coins to fund research, uncover a hidden dungeon, and confront William McCoy, the first experimental human subject, now known as The Mutant. Their mission is to retrieve a blood sample from The Mutant and return to Dr. Lal's laboratory with the sample and necessary research funding.
 
-As a COMP 312 project, the game also supports learning through source-code collaboration, experimentation with Unity and C#, prototype iteration, documentation, and playtesting.
+Our goal is to welcome beginners while rewarding practice and exploration. Readable hazards, fair hitboxes, checkpoints, a tutorial, and clear feedback help players understand mistakes and try again. Character animations, environmental storytelling, in-game dialogue, and phased boss combat contribute to an engaging gameplay experience.
+
+As a COMP 312 project, the game also supports learning through open-source collaboration, experimentation with Unity and C#, original artwork, narrative development, prototype iteration, documentation, and playtesting.
